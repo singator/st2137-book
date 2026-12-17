@@ -977,7 +977,6 @@ Normality seems to arise mostly from a thinner tail on the right.
 ```{r r-concrete-shap}
 #| collapse: true
 shapiro.test(r_s)
-ks.test(r_s, "pnorm")
 ```
 
 At 5% level, the two Normality tests do not agree on the result either. In any case,
