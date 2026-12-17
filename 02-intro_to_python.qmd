@@ -52,7 +52,7 @@ Jupyter Lab on your machine.
 Jupyter notebooks are great for interactive work with Python, but more advanced
 users may prefer a full-fledged IDE. If you are an advanced user, and are
 comfortable with an IDE of your own choice (e.g. Spyder or VSCode), feel free to
-continue using that to run the codes for this course. 
+continue using that to run the codes for this course.
 
 ::: {.callout-important}
 Even if you are using Anaconda/Spyder/VSCode, you still need to create a virtual
