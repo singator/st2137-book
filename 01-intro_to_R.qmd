@@ -31,8 +31,8 @@ mind:
 Later on, S evolved into S-PLUS, which then became rather costly. **R**oss Ihaka
 and **R**obert Gentleman from the University of Auckland decided to write a
 stripped-down version of S. They named the new language R. Five years later,
-version 1.0.0 of R was released on 29 Feb 2000. As of Dec 2025, the latest
-version of R is 4.5.2 It is maintained by the [@rmanual].
+version 1.0.0 of R was released on 29 Feb 2000. As of Dec 2026, the latest
+version of R is 4.6.2 It is maintained by the [@rmanual].
 
 ## Installing R and Rstudio
 
@@ -62,7 +62,7 @@ does not, including:
 
 The installation file for RStudio can be obtained from [this
 URL](https://www.rstudio.com/products/rstudio/download/). It is updated a couple
-of times a year. Make sure you have at least version 2025.09.x for our course.
+of times a year. Make sure you have at least version 2026.11.x for our course.
 
 ![R: Rstudio interface](figs/rstudio_gui.PNG){#fig-rstudio fig-alt="Rstudio GUI" fig-align="center"}
 
@@ -637,7 +637,7 @@ fuzzy search operator to return a page with a list of matching functions:
 
 R is an open-source software. Many researchers and inventors of new statistical
 methodologies contribute to the software through packages[^01-intro_to_r-1]. At
-last check (Dec 2025), there are 23067 such packages. The packages can be
+last check (Dec 2026), there are 26099 such packages. The packages can be
 perused by name, through [this
 link](https://cran.r-project.org/web/packages/available_packages_by_name.html).
 
@@ -720,7 +720,8 @@ l1 <- list("1" = list("Will", "Mike", "Dustin", "Lucas"), c("Max"))
 l1
 ```
 
-5.  Why does this line of code return an error? When should `&&` be used?
+5.  Why does this line of code return an error? When should `&&` be used instead of
+    `&`?
 ```{r}
 #| eval: false
 data2[data2$Gender == "M" && data2$CA2 > 85, ]
