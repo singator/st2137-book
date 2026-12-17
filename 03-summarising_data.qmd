@@ -613,11 +613,9 @@ $$
 where $s_x$ and $s_y$ are the sample standard deviations. $r$ is an estimate of 
 the correlation between random variables $X$ and $Y$.
 
-::: {layout-nrow=2}
 ![Varying linear relations and corresponding $r$-values](figs/summ_data-06.png){#fig-corr-linear fig-align=center out-width=50%}
 
 ![Non-linear relations and corresponding $r$-values](figs/summ_data-07.png){#fig-corr-non-linear fig-align=center out-width=50%}
-:::
 
 A few things to note about the value $r$, which is also referred to as the 
 Pearson correlation:
