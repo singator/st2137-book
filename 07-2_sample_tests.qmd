@@ -386,7 +386,10 @@ $$
 #### Hypothesis tests for Normality
 
 The Shapiro-Wilk test and the Kolmogorov-Smirnov test are formal hypothesis
-tests with the following hypotheses:
+tests. Using the Kolmogorov-Smirnov test requires the parameters of the Normal 
+distribution to be pre-specified (not estimated from data), so we shall 
+focus on the Shapiro-Wilk test instead, for our course. The test applies to
+the following hypotheses:
 
 \begin{eqnarray*}
 H_0: & \text{ Data follows a Normal distribution} \\
