@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>3&nbsp; Exploring Quantitative Data – Statistical Computing and Programming</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -59,7 +62,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -91,15 +93,14 @@ div.csl-indent {
 <link href="site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d86d4c12c73be9a5294e2bdde8fa7696.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-8f9fd2b6d32c5b83291df57c280148a8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -141,10 +142,10 @@ gtag('config', 'G-37NYQNXWRB', { 'anonymize_ip': true});
 document.addEventListener('DOMContentLoaded', function () {
 cookieconsent.run({
   "notice_banner_type":"simple",
-  "consent_type":"implied",
+  "consent_type":"express",
   "palette":"light",
   "language":"en",
-  "page_load_consent_levels":["strictly-necessary","functionality","tracking","targeting"],
+  "page_load_consent_levels":["strictly-necessary"],
   "notice_banner_reject_button_hide":false,
   "preferences_center_close_button_hide":false,
   "website_name":""
@@ -156,7 +157,7 @@ cookieconsent.run({
   
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -1206,10 +1207,7 @@ Figure&nbsp;3.10: Comparing data with reference Normal (blue)
 <p><span class="math display">\[
 r = \frac{1}{n-1} \sum_{i=1}^n \frac{(x_i - \bar{x})(y_i - \bar{y})}{s_x s_y}
 \]</span> where <span class="math inline">\(s_x\)</span> and <span class="math inline">\(s_y\)</span> are the sample standard deviations. <span class="math inline">\(r\)</span> is an estimate of the correlation between random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>.</p>
-<div class="quarto-layout-panel" data-layout-nrow="2">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
-<div id="fig-corr-linear" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-out-width="50%">
+<div id="fig-corr-linear" class="quarto-float quarto-figure quarto-figure-center anchored" data-out-width="50%" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-corr-linear-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figs/summ_data-06.png" class="img-fluid quarto-figure quarto-figure-center figure-img" data-out-width="50%">
@@ -1219,11 +1217,7 @@ Figure&nbsp;3.11: Varying linear relations and corresponding <span class="math i
 </figcaption>
 </figure>
 </div>
-</div>
-</div>
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
-<div id="fig-corr-non-linear" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-out-width="50%">
+<div id="fig-corr-non-linear" class="quarto-float quarto-figure quarto-figure-center anchored" data-out-width="50%" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-corr-non-linear-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figs/summ_data-07.png" class="img-fluid quarto-figure quarto-figure-center figure-img" data-out-width="50%">
@@ -1232,9 +1226,6 @@ Figure&nbsp;3.11: Varying linear relations and corresponding <span class="math i
 Figure&nbsp;3.12: Non-linear relations and corresponding <span class="math inline">\(r\)</span>-values
 </figcaption>
 </figure>
-</div>
-</div>
-</div>
 </div>
 <p>A few things to note about the value <span class="math inline">\(r\)</span>, which is also referred to as the Pearson correlation:</p>
 <ul>
@@ -1313,162 +1304,162 @@ Figure&nbsp;3.12: Non-linear relations and corresponding <span class="math inlin
 <span id="cb29-3"><a href="#cb29-3"></a>corr.style.background_gradient(cmap<span class="op">=</span><span class="st">'coolwarm_r'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <style type="text/css">
-#T_fc8d7_row0_col0, #T_fc8d7_row1_col1, #T_fc8d7_row2_col2, #T_fc8d7_row3_col3, #T_fc8d7_row4_col4, #T_fc8d7_row5_col5 {
+#T_3b78f_row0_col0, #T_3b78f_row1_col1, #T_3b78f_row2_col2, #T_3b78f_row3_col3, #T_3b78f_row4_col4, #T_3b78f_row5_col5 {
   background-color: #3b4cc0;
   color: #f1f1f1;
 }
-#T_fc8d7_row0_col1 {
+#T_3b78f_row0_col1 {
   background-color: #cb3e38;
   color: #f1f1f1;
 }
-#T_fc8d7_row0_col2, #T_fc8d7_row3_col4 {
+#T_3b78f_row0_col2, #T_3b78f_row3_col4 {
   background-color: #c5d6f2;
   color: #000000;
 }
-#T_fc8d7_row0_col3 {
+#T_3b78f_row0_col3 {
   background-color: #f4c6af;
   color: #000000;
 }
-#T_fc8d7_row0_col4 {
+#T_3b78f_row0_col4 {
   background-color: #f7b89c;
   color: #000000;
 }
-#T_fc8d7_row0_col5 {
+#T_3b78f_row0_col5 {
   background-color: #f3c8b2;
   color: #000000;
 }
-#T_fc8d7_row1_col0, #T_fc8d7_row1_col2, #T_fc8d7_row1_col4, #T_fc8d7_row1_col5, #T_fc8d7_row2_col1, #T_fc8d7_row2_col3, #T_fc8d7_row5_col1 {
+#T_3b78f_row1_col0, #T_3b78f_row1_col2, #T_3b78f_row1_col4, #T_3b78f_row1_col5, #T_3b78f_row2_col1, #T_3b78f_row2_col3, #T_3b78f_row5_col1 {
   background-color: #b40426;
   color: #f1f1f1;
 }
-#T_fc8d7_row1_col3 {
+#T_3b78f_row1_col3 {
   background-color: #ea7b60;
   color: #f1f1f1;
 }
-#T_fc8d7_row2_col0 {
+#T_3b78f_row2_col0 {
   background-color: #cedaeb;
   color: #000000;
 }
-#T_fc8d7_row2_col4 {
+#T_3b78f_row2_col4 {
   background-color: #c53334;
   color: #f1f1f1;
 }
-#T_fc8d7_row2_col5, #T_fc8d7_row5_col2 {
+#T_3b78f_row2_col5, #T_3b78f_row5_col2 {
   background-color: #e46e56;
   color: #f1f1f1;
 }
-#T_fc8d7_row3_col0 {
+#T_3b78f_row3_col0 {
   background-color: #f5c4ac;
   color: #000000;
 }
-#T_fc8d7_row3_col1 {
+#T_3b78f_row3_col1 {
   background-color: #f29072;
   color: #f1f1f1;
 }
-#T_fc8d7_row3_col2 {
+#T_3b78f_row3_col2 {
   background-color: #c83836;
   color: #f1f1f1;
 }
-#T_fc8d7_row3_col5 {
+#T_3b78f_row3_col5 {
   background-color: #96b7ff;
   color: #000000;
 }
-#T_fc8d7_row4_col0 {
+#T_3b78f_row4_col0 {
   background-color: #f7b194;
   color: #000000;
 }
-#T_fc8d7_row4_col1 {
+#T_3b78f_row4_col1 {
   background-color: #c12b30;
   color: #f1f1f1;
 }
-#T_fc8d7_row4_col2 {
+#T_3b78f_row4_col2 {
   background-color: #d0473d;
   color: #f1f1f1;
 }
-#T_fc8d7_row4_col3 {
+#T_3b78f_row4_col3 {
   background-color: #c7d7f0;
   color: #000000;
 }
-#T_fc8d7_row4_col5, #T_fc8d7_row5_col4 {
+#T_3b78f_row4_col5, #T_3b78f_row5_col4 {
   background-color: #506bda;
   color: #f1f1f1;
 }
-#T_fc8d7_row5_col0 {
+#T_3b78f_row5_col0 {
   background-color: #f7bca1;
   color: #000000;
 }
-#T_fc8d7_row5_col3 {
+#T_3b78f_row5_col3 {
   background-color: #9dbdff;
   color: #000000;
 }
 </style>
 
-<table id="T_fc8d7" class="caption-top table table-sm table-striped small">
+<table id="T_3b78f" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th class="blank level0" data-quarto-table-cell-role="th">&nbsp;</th>
-<th id="T_fc8d7_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Cement</th>
-<th id="T_fc8d7_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Slag</th>
-<th id="T_fc8d7_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Comp_Strength</th>
-<th id="T_fc8d7_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Water</th>
-<th id="T_fc8d7_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">SLUMP(cm)</th>
-<th id="T_fc8d7_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">FLOW(cm)</th>
+<th id="T_3b78f_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Cement</th>
+<th id="T_3b78f_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Slag</th>
+<th id="T_3b78f_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Comp_Strength</th>
+<th id="T_3b78f_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Water</th>
+<th id="T_3b78f_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">SLUMP(cm)</th>
+<th id="T_3b78f_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">FLOW(cm)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<th id="T_fc8d7_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">Cement</th>
-<td id="T_fc8d7_row0_col0" class="data row0 col0">1.000000</td>
-<td id="T_fc8d7_row0_col1" class="data row0 col1">-0.243553</td>
-<td id="T_fc8d7_row0_col2" class="data row0 col2">0.445725</td>
-<td id="T_fc8d7_row0_col3" class="data row0 col3">0.221091</td>
-<td id="T_fc8d7_row0_col4" class="data row0 col4">0.145913</td>
-<td id="T_fc8d7_row0_col5" class="data row0 col5">0.186461</td>
+<th id="T_3b78f_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">Cement</th>
+<td id="T_3b78f_row0_col0" class="data row0 col0">1.000000</td>
+<td id="T_3b78f_row0_col1" class="data row0 col1">-0.243553</td>
+<td id="T_3b78f_row0_col2" class="data row0 col2">0.445725</td>
+<td id="T_3b78f_row0_col3" class="data row0 col3">0.221091</td>
+<td id="T_3b78f_row0_col4" class="data row0 col4">0.145913</td>
+<td id="T_3b78f_row0_col5" class="data row0 col5">0.186461</td>
 </tr>
 <tr class="even">
-<th id="T_fc8d7_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">Slag</th>
-<td id="T_fc8d7_row1_col0" class="data row1 col0">-0.243553</td>
-<td id="T_fc8d7_row1_col1" class="data row1 col1">1.000000</td>
-<td id="T_fc8d7_row1_col2" class="data row1 col2">-0.331588</td>
-<td id="T_fc8d7_row1_col3" class="data row1 col3">-0.026775</td>
-<td id="T_fc8d7_row1_col4" class="data row1 col4">-0.284037</td>
-<td id="T_fc8d7_row1_col5" class="data row1 col5">-0.327231</td>
+<th id="T_3b78f_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">Slag</th>
+<td id="T_3b78f_row1_col0" class="data row1 col0">-0.243553</td>
+<td id="T_3b78f_row1_col1" class="data row1 col1">1.000000</td>
+<td id="T_3b78f_row1_col2" class="data row1 col2">-0.331588</td>
+<td id="T_3b78f_row1_col3" class="data row1 col3">-0.026775</td>
+<td id="T_3b78f_row1_col4" class="data row1 col4">-0.284037</td>
+<td id="T_3b78f_row1_col5" class="data row1 col5">-0.327231</td>
 </tr>
 <tr class="odd">
-<th id="T_fc8d7_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">Comp_Strength</th>
-<td id="T_fc8d7_row2_col0" class="data row2 col0">0.445725</td>
-<td id="T_fc8d7_row2_col1" class="data row2 col1">-0.331588</td>
-<td id="T_fc8d7_row2_col2" class="data row2 col2">1.000000</td>
-<td id="T_fc8d7_row2_col3" class="data row2 col3">-0.254235</td>
-<td id="T_fc8d7_row2_col4" class="data row2 col4">-0.223358</td>
-<td id="T_fc8d7_row2_col5" class="data row2 col5">-0.124029</td>
+<th id="T_3b78f_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">Comp_Strength</th>
+<td id="T_3b78f_row2_col0" class="data row2 col0">0.445725</td>
+<td id="T_3b78f_row2_col1" class="data row2 col1">-0.331588</td>
+<td id="T_3b78f_row2_col2" class="data row2 col2">1.000000</td>
+<td id="T_3b78f_row2_col3" class="data row2 col3">-0.254235</td>
+<td id="T_3b78f_row2_col4" class="data row2 col4">-0.223358</td>
+<td id="T_3b78f_row2_col5" class="data row2 col5">-0.124029</td>
 </tr>
 <tr class="even">
-<th id="T_fc8d7_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">Water</th>
-<td id="T_fc8d7_row3_col0" class="data row3 col0">0.221091</td>
-<td id="T_fc8d7_row3_col1" class="data row3 col1">-0.026775</td>
-<td id="T_fc8d7_row3_col2" class="data row3 col2">-0.254235</td>
-<td id="T_fc8d7_row3_col3" class="data row3 col3">1.000000</td>
-<td id="T_fc8d7_row3_col4" class="data row3 col4">0.466568</td>
-<td id="T_fc8d7_row3_col5" class="data row3 col5">0.632026</td>
+<th id="T_3b78f_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">Water</th>
+<td id="T_3b78f_row3_col0" class="data row3 col0">0.221091</td>
+<td id="T_3b78f_row3_col1" class="data row3 col1">-0.026775</td>
+<td id="T_3b78f_row3_col2" class="data row3 col2">-0.254235</td>
+<td id="T_3b78f_row3_col3" class="data row3 col3">1.000000</td>
+<td id="T_3b78f_row3_col4" class="data row3 col4">0.466568</td>
+<td id="T_3b78f_row3_col5" class="data row3 col5">0.632026</td>
 </tr>
 <tr class="odd">
-<th id="T_fc8d7_level0_row4" class="row_heading level0 row4" data-quarto-table-cell-role="th">SLUMP(cm)</th>
-<td id="T_fc8d7_row4_col0" class="data row4 col0">0.145913</td>
-<td id="T_fc8d7_row4_col1" class="data row4 col1">-0.284037</td>
-<td id="T_fc8d7_row4_col2" class="data row4 col2">-0.223358</td>
-<td id="T_fc8d7_row4_col3" class="data row4 col3">0.466568</td>
-<td id="T_fc8d7_row4_col4" class="data row4 col4">1.000000</td>
-<td id="T_fc8d7_row4_col5" class="data row4 col5">0.906135</td>
+<th id="T_3b78f_level0_row4" class="row_heading level0 row4" data-quarto-table-cell-role="th">SLUMP(cm)</th>
+<td id="T_3b78f_row4_col0" class="data row4 col0">0.145913</td>
+<td id="T_3b78f_row4_col1" class="data row4 col1">-0.284037</td>
+<td id="T_3b78f_row4_col2" class="data row4 col2">-0.223358</td>
+<td id="T_3b78f_row4_col3" class="data row4 col3">0.466568</td>
+<td id="T_3b78f_row4_col4" class="data row4 col4">1.000000</td>
+<td id="T_3b78f_row4_col5" class="data row4 col5">0.906135</td>
 </tr>
 <tr class="even">
-<th id="T_fc8d7_level0_row5" class="row_heading level0 row5" data-quarto-table-cell-role="th">FLOW(cm)</th>
-<td id="T_fc8d7_row5_col0" class="data row5 col0">0.186461</td>
-<td id="T_fc8d7_row5_col1" class="data row5 col1">-0.327231</td>
-<td id="T_fc8d7_row5_col2" class="data row5 col2">-0.124029</td>
-<td id="T_fc8d7_row5_col3" class="data row5 col3">0.632026</td>
-<td id="T_fc8d7_row5_col4" class="data row5 col4">0.906135</td>
-<td id="T_fc8d7_row5_col5" class="data row5 col5">1.000000</td>
+<th id="T_3b78f_level0_row5" class="row_heading level0 row5" data-quarto-table-cell-role="th">FLOW(cm)</th>
+<td id="T_3b78f_row5_col0" class="data row5 col0">0.186461</td>
+<td id="T_3b78f_row5_col1" class="data row5 col1">-0.327231</td>
+<td id="T_3b78f_row5_col2" class="data row5 col2">-0.124029</td>
+<td id="T_3b78f_row5_col3" class="data row5 col3">0.632026</td>
+<td id="T_3b78f_row5_col4" class="data row5 col4">0.906135</td>
+<td id="T_3b78f_row5_col5" class="data row5 col5">1.000000</td>
 </tr>
 </tbody>
 </table>
@@ -1506,9 +1497,9 @@ Figure&nbsp;3.12: Non-linear relations and corresponding <span class="math inlin
 </ol>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-cortez2008using" class="csl-entry" role="listitem">
-Cortez, Paulo, and Alice Maria Gonçalves Silva. 2008. <span>“Using Data Mining to Predict Secondary School Student Performance.”</span>
+Cortez, Paulo, and Alice Maria Gonçalves Silva. 2008. <em>Using Data Mining to Predict Secondary School Student Performance</em>.
 </div>
 <div id="ref-yeh2007modeling" class="csl-entry" role="listitem">
 Yeh, I-Cheng. 2007. <span>“Modeling Slump Flow of Concrete Using Second-Order Regressions and Artificial Neural Networks.”</span> <em>Cement and Concrete Composites</em> 29 (6): 474–80.
