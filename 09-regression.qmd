@@ -979,10 +979,10 @@ Normality seems to arise mostly from a thinner tail on the right.
 shapiro.test(r_s)
 ```
 
-At 5% level, the two Normality tests do not agree on the result either. In any case,
-please do keep in mind where Normality is needed most: in the hypothesis tests.
-The estimated model is still valid - it is the best fitting line according to
-the least-squares criteria.
+At 5% level, the Normality test rejects $H_0$. However, please do keep in mind
+where Normality is needed most: in the hypothesis tests. The estimated model is
+still optimal in the sense that it is the best fitting line according to the
+least-squares criteria.
 
 :::
 
