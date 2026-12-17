@@ -208,6 +208,7 @@ marginal count for females. Compare this visualisation with @fig-r-barchart-pol.
 ```{r}
 #| fig-align: center
 #| fig-cap: "R: Mosaic plot for political association data"
+#| fig-pos: 'ht'
 #| label: fig-r-mosaic-pol
 #| out-width: 80%
 #| fig-height: 4.5
@@ -218,6 +219,7 @@ mosaicplot(political_tab, shade=TRUE, main="Political association by gender")
 
 ```{python py-pol-4}
 #| fig-align: center
+#| fig-pos: 'ht'
 #| fig-cap: "Py: Mosaic plot for political association data"
 #| out-width: 80%
 from statsmodels.graphics.mosaicplot import mosaic
