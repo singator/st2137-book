@@ -47,6 +47,7 @@ remaining in each bag was measured.
 
 ```{r}
 #| fig-align: center
+#| fig-pos: 'ht'
 #| label: fig-heifers-bp
 #| echo: false
 #| fig-height: 5
