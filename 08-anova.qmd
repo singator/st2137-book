@@ -244,7 +244,7 @@ print(anova_tab)
 
 #### SAS output
 
-![SAS: F-test for heifers data](figs/sas_anova_f_test.png){width=70% fig-align="center"}
+![SAS: F-test for chickwts data](figs/sas_chickwts_f_test.png){width=70% fig-align="center"}
 
 :::
 
@@ -272,7 +272,7 @@ print(chickwts_lm.summary())
 
 #### SAS output
 
-![SAS: Group summaries for heifers data](figs/sas_anova_heifer_group_means.png){width=70% fig-align="center"}
+![SAS: Group summaries for chickwts data](figs/sas_anova_chickwts_group_means.png){width=70% fig-align="center"}
 
 :::
 
@@ -410,19 +410,19 @@ include `clparm` in the `model` statement, and include the `estimate` statement.
 
 ```{r sas-contrasts1}
 #| eval: false
-proc glm data=ST2137.HEIFERS;
-	class type;
-	model org=type / clparm;
-	means type / hovtest=levene welch plots=none;
-	lsmeans type / adjust=tukey pdiff alpha=.05;
-	estimate 'enro_vs_control' type 0 -1 1 0 0 0;
+proc glm data=ST2137.CHICKWTS;
+	class feed;
+	model weight=feed / clparm;
+	means feed / hovtest=levene welch plots=none;
+	lsmeans feed / adjust=tukey pdiff alpha=.05;
+	estimate 'linseed_vs_soybean' feed 0 0 1 0 -1 0;
 	output out=work.Oneway_stats r=residual;
 	run;
 quit;
 ```
 
 
-![](figs/sas_anova_heifer_pairwise.png){width=70% fig-align="center"}
+![SAS: Linseed vs. soybean comparison for chickwts data](figs/sas_anova_chickwts_pairwise.png){width=70% fig-align="center"}
 ::: 
 
 As the confidence interval contains the value 0, the binary conclusion would be 
@@ -513,19 +513,19 @@ print(f"""The 95% CI for the diff. between the two groups is
 
 ```{r sas-contrasts2}
 #| eval: false
-proc glm data=ST2137.HEIFERS;
-	class type;
-	model org=type / clparm;
-	means type / hovtest=levene welch plots=none;
-	lsmeans type / adjust=tukey pdiff alpha=.05;
-	estimate 'group_A_vs_enro' type 0 0 -1 0.5 0.5 0;
+proc glm data=ST2137.CHICKWTS;
+	class feed;
+	model weight=feed / clparm;
+	means feed / hovtest=levene welch plots=none;
+	lsmeans feed / adjust=tukey pdiff alpha=.05;
+	estimate 'groupA_vs_groupB' feed 0.5 -0.25 -0.25 0.5 -0.25 -0.25;
 	output out=work.Oneway_stats r=residual;
 	run;
 quit;
 
 ```
 
-![SAS: Contrast estimation for heifers data](figs/sas_anova_heifer_contrast2.png){width=70% fig-align="center"}
+![SAS: Contrast estimation for chickwts data](figs/sas_anova_chickwts_contrast2.png){width=70% fig-align="center"}
 
 :::
 
@@ -575,7 +575,7 @@ print(tk)
 
 #### SAS output 
 
-![SAS: Multiple comparisons in heifers data](figs/sas_anova_heifer_hsd.png){width=70% fig-align="center"}
+![SAS: Multiple comparisons in chickwts data](figs/sas_anova_chickwts_hsd.png){width=70% fig-align="center"}
 
 ::: 
 
@@ -645,7 +645,7 @@ the p-value is {kw_out.pvalue:.3f}.""")
 
 #### SAS output
 
-![SAS: Kruskal-Wallis output, heifers data](figs/sas_kruskal_wallis_a.png){width=70% fig-align="center"}
+![SAS: Kruskal-Wallis output, chickwts data](figs/sas_chickwts_kruskal_wallis.png){width=70% fig-align="center"}
 
 :::
 
