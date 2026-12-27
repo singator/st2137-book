@@ -110,7 +110,7 @@ $$
 
 \begin{eqnarray*}
 \hat{\beta_1} &=& \frac{\sum_{i=1}^n (X_i - \bar{X})(Y_i - \bar{Y})}{\sum_{i=1}^n (X_i - \bar{X})^2} \\
-\hat{\beta_0} &=& \bar{Y} - \hat{\beta_0} \bar{X}
+\hat{\beta_0} &=& \bar{Y} - \hat{\beta_1} \bar{X}
 \end{eqnarray*} 
 where $\bar{Y} = (1/n)\sum Y_i$ and $\bar{X} = (1/n)\sum X_i$.
 
@@ -449,7 +449,7 @@ $$
 * However, $R^2$ can be inflated simply by adding more terms to the model.
 * Thus, we use the adjusted $R^2$:
 $$
-R^2_{adj} = 1 - \frac{SS_{Res}/(n-p)}{SS_T/(n-1)}
+R^2_{adj} = 1 - \frac{SS_{Res}/(n-p-1)}{SS_T/(n-1)}
 $$
 
 ## F-Tests  {.smaller}
@@ -467,7 +467,7 @@ $$
 F_1 = \frac{SS_{Reg}/p}{SS_{Res}/(n-p-1)}
 $$ {#eq-f-stat}
 
-* Under the null hypothesis, $F_0 \sim F_{p,n-p-1}$. 
+* Under the null hypothesis, $F_1 \sim F_{p,n-p-1}$. 
 
 ## t-Tests  {.smaller}
 

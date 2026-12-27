@@ -305,8 +305,8 @@ The $\chi^2$-test uses the definition above to assess if two variables in a
 contingency table are associated. The null and alternative hypotheses are
 
 \begin{eqnarray*}
-H_0 &:& \text{The two variables are indepdendent.}  \\
-H_1 &:& \text{The two variables are not indepdendent.}
+H_0 &:& \text{The two variables are independent.}  \\
+H_1 &:& \text{The two variables are not independent.}
 \end{eqnarray*}
 
 Under the null hypothesis, we can estimate the joint distribution from the
@@ -355,12 +355,13 @@ in each cell: $$
 \text{Expected count} = \frac{\text{Row total} \times \text{Column total}}{\text{Total sample size}}
 $$
 
-The formula for the $\chi^2$-test statistic (with continuity correction) is: $$
+For a $2\times2$ table, the formula for the $\chi^2$-test statistic (with continuity correction) is: $$
 \chi^2 = \sum \frac{(|\text{expected} - \text{observed} | - 0.50 )^2}{\text{expected count}} 
 $$ {#eq-chi-sq}
 
 The sum is taken over every cell in the table. Hence in a $2\times2$ table, as
-in @exm-chest-pain, there would be 4 terms in the summation.
+in @exm-chest-pain, there would be 4 terms in the summation. For larger tables,
+the continuity correction is not applied, i.e. the 0.50 is dropped from the formula.
 
 ::::: {#exm-chest-pain-3 style="background-color: #D5D1D1; padding: 20px"}
 ### Chest Pain and Gender $\chi^2$ Test
@@ -468,9 +469,10 @@ For the purpose of calculating $p$-values, a table is considered 'more extreme'
 than the one observed, if its probability is less than or equal to that of the 
 observed table. The $p$-value is the sum of all such probabilities.
 
-In practice, instead of summing over all values, the $p$-value is obtained by
-simulating tables with the same marginals as the observed dataset, and estimating 
-the above probability.
+Both R (`fisher.test()`) and Python (`stats.fisher_exact()`) compute this
+$p$-value exactly, by summing over all possible tables. For large tables, where
+this is too slow, R can instead estimate the $p$-value by simulating tables with
+the same marginals as the observed dataset (`simulate.p.value = TRUE`).
 
 Using Fisher's test sidesteps the need for a large sample size (which is
 required for the $\chi^2$ approximation to hold); hence the "Exact" in the name

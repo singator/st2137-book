@@ -30,6 +30,7 @@ library(knitr)
 * Before an FY, an insurance company has to decide how much cash to keep.
 * Suppose that claims are independent of each other and are distributed as 
   Exp(1/200)[^1] dollars.
+* The number of claims in a year is a Poisson random variable with mean 8.2.
 * An actuary recommends $12,000.
 * What is the probability that the total claims will exceed the reserve fund?
 * If we let $Y$ be the random variable representing the total sum of claims, we
@@ -85,7 +86,7 @@ where $\Rightarrow$ denotes convergence in distribution.
 
 ### Sample Estimates
 
-It can be shown that both the sample mean and sample standard deviation are 
+It can be shown that both the sample mean and sample variance are
 unbiased estimators.
 $$
 E(\bar{X}) = E(X), \quad E(s^2) = \sigma^2
@@ -164,7 +165,7 @@ rng = np.random.default_rng(2137)
 fig, ax = plt.subplots(1, 3, figsize=(8,4))
 
 ax1 = plt.subplot(131)
-r = gamma.rvs(2, 3, size=50, random_state=rng)
+r = gamma.rvs(2, scale=1/3, size=50, random_state=rng)
 ax1.hist(r);
 
 ax1 = plt.subplot(132)
@@ -207,13 +208,13 @@ Thus we can follow this pseudo-code:
 1. Generate $X_1,X_2,\ldots,X_n \sim Unif(0,1)$.
 2. Estimate the integral using
 $$
-\frac{1}{2} \sum_{i=1}^n e^{2 X_i}
+\frac{1}{n} \sum_{i=1}^n e^{2 X_i}
 $$
 
 In this simple case, we can in fact work out analytically that the integral is 
 equal to
 $$
-\frac{1}{n}(e^2 - 1) = 3.195
+\frac{1}{2}(e^2 - 1) = 3.195
 $$
 
 ##  MC Integration Example 1 {.smaller}
@@ -247,7 +248,7 @@ $$
 $$
   where $t_{0.025}$ is the 0.025 quantile of the t-distribution with $n-1$ degrees.
 * Let us see if it still works if the data is from an asymmetric distribution,
-  $Pois(2.5)$.
+  $Pois(0.5)$.
 
 ## Confidence Intervals {.smaller}
 
@@ -282,10 +283,10 @@ output_vec = np.zeros(100)
 n = 20
 lambda_ = 0.5
 for i in range(100):
-    X = poisson.rvs(0.5, size=15, random_state=rng)
+    X = poisson.rvs(0.5, size=n, random_state=rng)
     Xbar = X.mean()
-    s = X.std()
-    t = norm.ppf(0.975)
+    s = X.std(ddof=1)
+    t = stats.t.ppf(0.975, n-1)
     CI = [Xbar - t*s/np.sqrt(n), Xbar + t*s/np.sqrt(n)]
     if CI[0] < lambda_ and CI[1] > lambda_:
         output_vec[i] = 1

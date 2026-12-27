@@ -671,8 +671,8 @@ pd.plotting.scatter_matrix(concrete[['Cement', 'Slag', 'Comp_Strength', 'Water',
 
 :::
 
-We can see that a few of the variables have several 0 values - cement, slag, slump and 
-flow. Water appears to have some relation with slump and with flow.
+We can see that two of the variables have several 0 values - slag and slump. 
+Water appears to have some relation with slump and with flow.
 
 The scatterplots allow a visual understanding of the patterns, but it is usually 
 also good to compute the correlation of all pairs of variables. 

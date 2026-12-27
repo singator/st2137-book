@@ -235,8 +235,8 @@ are not independent, we say that they are **associated**.
 * The null and alternative hypotheses are 
 
 \begin{eqnarray*}
-H_0 &:& \text{The two variables are indepdendent.}  \\
-H_1 &:& \text{The two variables are not indepdendent.}
+H_0 &:& \text{The two variables are independent.}  \\
+H_1 &:& \text{The two variables are not independent.}
 \end{eqnarray*}
 
 * Under $H_0$, we can estimate the joint distribution from the observed marginal counts. 
@@ -259,12 +259,13 @@ $$
 \text{Expected count} = \frac{\text{Row total} \times \text{Column total}}{\text{Total sample size}}
 $$
 
-The formula for the $\chi^2$-test statistic (with continuity correction) is:
+For a $2\times2$ table, the formula for the $\chi^2$-test statistic (with continuity correction) is:
 $$
 \chi^2 = \sum \frac{(|\text{expected} - \text{observed} | - 0.50 )^2}{\text{expected count}} 
 $$ {#eq-chi-sq}
 
-The sum is taken over every cell in the table.
+The sum is taken over every cell in the table. For larger tables, the continuity
+correction is not applied, i.e. the 0.50 is dropped from the formula.
 
 ## Chest Pain Gender Test {.smaller}
 
@@ -339,8 +340,8 @@ larger than 5.
 *  If the marginal totals are fixed, and the two variables are independent, it can
    be shown that the individual cell counts arise from a variant of the hypergeometric 
    distribution. 
-*  The $p$-value is  typically obtained by simulating tables with the same marginals 
-   as the observed dataset.
+*  The $p$-value is computed exactly, by summing the probabilities of all tables
+   (with the same marginals) that are as or more extreme than the observed one.
   
 ## Claritin and Nervousness (Fisher Exact Test) {.smaller}
 
@@ -512,7 +513,7 @@ If we let
 Then if $C$ is much larger than $D$, we would have reason to believe that there 
 is a strong positive association between the two variables. 
 
-## Goodman Kruskal $\lambda$: {.smaller}
+## Goodman Kruskal $\gamma$: {.smaller}
 
 1. Goodman-Kruskal $\gamma$ is computed as 
 $$
@@ -587,7 +588,8 @@ do read up on
 3. Polychoric correlation (for association between two ordinal variables)
 
 * Also, take note of how log odds ratios, $\tau_b$ and $\gamma$ work:
-  * they range between -1 to 1 (in general), and 
+  * $\tau_b$ and $\gamma$ range between -1 and 1, while log odds ratios range
+    from $-\infty$ to $\infty$, and
   * values close to 0 reflect weak association.
   * Values of $a$ and $-a$ indicate the same *strength*, but different direction of
     association. 

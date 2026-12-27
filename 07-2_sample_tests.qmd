@@ -397,7 +397,7 @@ H_1: & \text{ Data does not follow a Normal distribution}
 \end{eqnarray*}
 
 You can read more about them in the references, but take note that applying
-multiple tests leads to a higher Type I error. Moreover, a large small sample
+multiple tests leads to a higher Type I error. Moreover, a large sample
 size will almost always reject $H_0$ because small deviations are being classed
 as significant. I advocate a more graphical approach in assessing Normality,
 especially since the solution to Non-normality (the bootstrap) is readily
@@ -714,7 +714,7 @@ The $p$-value is identical in all three software.
 
 ### Paired Samples Test {#sec-pair-nonpar}
 
-The analogue of the paired sample $t$-test is known as the Wilcoxon Sign Test 
+The analogue of the paired sample $t$-test is known as the Wilcoxon Signed Rank Test 
 (WST).
 
 #### Formal Set-up
@@ -748,8 +748,8 @@ Thus the test statistic is a comparison of $R_2$ with the above expected value:
 $$
 W_2 = \begin{cases}
 \frac{\left|R_2 - \frac{n(n + 1)}{4} \right| - \frac{1}{2}}{\sqrt{n (n+1)(2n + 1)/24}}, & R_2 \ne \frac{n(n + 1)}{4} \text{ and no ties} \\
-\frac{\left|R_2 - \frac{n(n+1)}{4} \right| - \frac{1}{2}}{\sqrt{n (n+1)(2n+1)/(24 - 
-\sum_{i=1}^g (t^3_i - t_i) / 48 )}}, & R_2 \ne \frac{n (n + 1)}{4} \text{ and ties present} \\
+\frac{\left|R_2 - \frac{n(n+1)}{4} \right| - \frac{1}{2}}{\sqrt{n (n+1)(2n+1)/24 -
+\sum_{i=1}^g (t^3_i - t_i) / 48}}, & R_2 \ne \frac{n (n + 1)}{4} \text{ and ties present} \\
 0, & R_2 = \frac{n (n + 1)}{4} 
 \end{cases}
 $$

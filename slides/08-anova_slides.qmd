@@ -26,52 +26,50 @@ library(knitr)
   * Hypothesis tests here require the assumption of Normality. 
 * Kruskal-Wallis test is the non-parametric version
 
-## Effect of Antibiotics
+## Effect of Feed Types on Chicken Weights
 
-* 36 heifers were randomly assigned into six groups. 
-* Antibiotics of different types were added to the feed for heifers in five of the 
-  groups. 
-* The remaining group served as a control group. 
-* For each heifer, a bag of dung was dug into the soil, and after 8 weeks the amount of 
-  organic material was measured for each bag.
+* The `chickwts` dataset comes with R.
+* Newly hatched chicks were randomly allocated into six groups.
+* Each group was given a different feed supplement.
+* The weight of each chick (in grams) was recorded after six weeks.
 
-## Effect of Antibiotics
+## Effect of Feed Types on Chicken Weights
 
-```{r heifer-plot}
+```{r chickwts-plot}
 #| fig-align: center
 #| echo: false
 #| out-width: 60%
 library(lattice)
-heifers <- read.csv("data/antibio.csv")
-u_levels <- sort(unique(heifers$type))
-heifers$type <- factor(heifers$type, levels=u_levels[c(2, 1, 3, 4, 5, 6)])
-bwplot(org ~ as.factor(type), data=heifers, 
-       xlab="Antibiotics", ylab="Organic material remaning",
-       main="Organic Weight after 8 weeks")
+chickwts <- read.csv("data/chickwts.csv")
+chickwts$feed <- factor(chickwts$feed)
+bwplot(weight ~ feed, data=chickwts,
+       xlab="Feed type", ylab="Weight (grams)",
+       main="Weight after 6 weeks")
 ```
 
-## Antibiotics Example {.smaller}
+## Chicken Weights Example {.smaller}
 
-* Compared to the control group, it does appear that the median organic weight of
-  the dung from the other heifer groups is higher.
-* Observe that the Spiramycin group only yielded 4 readings instead of 6. 
+* The `casein` and `sunflower` groups appear to have the highest weights, while
+  the `horsebean` group is clearly the lowest.
+* The spread within each group appears to be roughly similar.
 
-```{r heifer-summary}
+```{r chickwts-summary}
 #| echo: FALSE
-aggregate(org ~ type, heifers, function(x) c(mean = mean(x),  
-                                             sd = sd(x),
-                                             count=as.integer(length(x))))
+aggregate(weight ~ feed, chickwts, function(x) c(mean = mean(x),
+                                                 sd = sd(x),
+                                                 count=as.integer(length(x))))
 ```
 
-## Antibiotics Example {.smaller}
+## Chicken Weights Example {.smaller}
 
-1. Is there any significant difference, at 5% level, between the mean decomposition
-   level of the groups?
-2. At 5% level, is the mean level for Enrofloxacin different from the control group?
-3. Pharmacologically speaking, Ivermectin and Fenbendazole are similar to each
-   other. Let us call this sub-group (A). They work differently than Enrofloxacin.
-   At 5% level, is there a significant difference between the mean from sub-group 
-   A and Enrofloxacin?
+1. Is there any significant difference, at 5% level, between the mean weight
+   of the groups?
+2. At 5% level, is the mean weight for `linseed` different from the `soybean`
+   group? Both of these feed types are plant-based feeds.
+3. `casein` and `meatmeal` are animal-based feeds. Let us call this sub-group (A),
+   and refer to the remaining plant-based sub-group as sub-group (B). At 5% level,
+   is there a significant difference between the mean from sub-group A and the
+   mean from sub-group B?
 
 ## Formal Set-up Distributions {.smaller}
 
@@ -173,21 +171,19 @@ $$
    that if the ratio of the largest to smallest standard deviation is less than
    2, we can proceed with the analysis.
 
-## F-test for Antibiotics data  {.smaller}
+## F-test for Chicken Weights data  {.smaller}
 
-### R code 
+### R code
 
 ```{r r-f-test}
-#R 
-heifers <- read.csv("data/antibio.csv")
-u_levels <- sort(unique(heifers$type))
-heifers$type <- factor(heifers$type, 
-                       levels=u_levels[c(2, 1, 3, 4, 5, 6)])
-heifers_lm <- lm(org ~ type, data=heifers)
-anova(heifers_lm)
+#R
+chickwts <- read.csv("data/chickwts.csv")
+chickwts$feed <- factor(chickwts$feed)
+chickwts_lm <- lm(weight ~ feed, data=chickwts)
+anova(chickwts_lm)
 ```
 
-## F-test for Antibiotics data  {.smaller}
+## F-test for Chicken Weights data  {.smaller}
 
 ### Python code 
 
@@ -203,67 +199,77 @@ import matplotlib.pyplot as plt
 ```
 
 ```{python py-f-test-b}
-heifers = pd.read_csv("data/antibio.csv")
-heifers_lm = ols('org ~ type', data=heifers).fit()
-anova_tab = sm.stats.anova_lm(heifers_lm, type=3,)
+chickwts = pd.read_csv("data/chickwts.csv")
+chickwts_lm = ols('weight ~ feed', data=chickwts).fit()
+anova_tab = sm.stats.anova_lm(chickwts_lm, typ=3)
 ```
 ```{python py-f-test-c}
 #| echo: false
 print(anova_tab)
 ```
 
-## F-test for Antibiotics data  {.smaller}
+## F-test for Chicken Weights data  {.smaller}
 
 ### SAS output
 
-![](../figs/sas_anova_f_test.png){width="70%" fig-align="center"}
+![](../figs/sas_chickwts_f_test.png){width="70%" fig-align="center"}
 
 At the 5% significance level, we reject the null hypothesis to conclude that the
-group means are significantly different from one another.
+feed means are significantly different from one another.
 
-## Parameters for Antibiotics data  {.smaller}
+## Parameters for Chicken Weights data  {.smaller}
 
-### R code 
+### R code
 
 ```{r r-coef}
 # R
-coef(heifers_lm)
+coef(chickwts_lm)
 ```
 
-## Parameters for Antibiotics data  {.smaller}
+## Parameters for Chicken Weights data  {.smaller}
 
-### Python code 
+### Python code
 
 ```{python py-coef}
 # Python
-heifers_lm.summary()
+chickwts_lm.summary()
 ```
 
-## Assumptions for Antibiotics Data {.smaller}
+## Assumptions for Chicken Weights Data {.smaller}
 
-### R code 
+### R code
 
 ```{r r-normality}
 #| layout-ncol: 2
 #| out-width: "45%"
-r1 <- residuals(heifers_lm)
+r1 <- residuals(chickwts_lm)
 hist(r1)
 qqnorm(r1); qqline(r1)
 
 ```
 
-## Assumptions for Antibiotics Data {.smaller}
+## Assumptions for Chicken Weights Data {.smaller}
 
-### Python code 
+### Python code
 
 ```{python py-normality}
 #| out-width: "45%"
 f, axs = plt.subplots(1, 2, figsize=(8,4))
 tmp = plt.subplot(121)
-heifers_lm.resid.hist();
+chickwts_lm.resid.hist();
 tmp = plt.subplot(122)
-sm.qqplot(heifers_lm.resid, line="q", ax=tmp);
+sm.qqplot(chickwts_lm.resid, line="q", ax=tmp);
 ```
+
+## Assumptions for Chicken Weights Data {.smaller}
+
+* *Normality:* the histogram of the residuals is roughly symmetric, and the
+  points in the QQ-plot lie close to the line. There is no serious departure
+  from Normality.
+* *Equal variance:* the largest standard deviation (`meatmeal`, 64.90) and the
+  smallest (`horsebean`, 38.63) have a ratio of about 1.68.
+* Since this is less than 2, the rule-of-thumb is satisfied, and the pooled
+  estimate $MS_W$ is reasonable for this dataset.
 
 ## Comparing specific groups  {.smaller}
 
@@ -282,42 +288,49 @@ t_{n-k, \alpha/2}  \times
 \sqrt{MS_W \left( \frac{1}{n_{i_1}} + \frac{1}{n_{i_2}} \right) }
 $$
 
-## Enrofloxacin vs. Control
+## Linseed vs. Soybean
 
-### R code 
+### R code
 
 ```{r r-pairwise}
-# R 
-summary_out <- anova(heifers_lm)
-est_coef <- coef(heifers_lm)
-est1  <- unname(est_coef[3]) # coefficient for Enrofloxacin
+# R
+summary_out <- anova(chickwts_lm)
+est_coef <- coef(chickwts_lm)
+est1  <- unname(est_coef[3]) # coefficient for Linseed
+est2  <- unname(est_coef[5]) # coefficient for Soybean
 MSW <- summary_out$`Mean Sq`[2]
 df <- summary_out$Df[2]
 q1 <- qt(0.025, df, 0, lower.tail = FALSE)
 
-lower_ci <- est1 - q1*sqrt(MSW * (1/6 + 1/6))
-upper_ci <- est1 + q1*sqrt(MSW * (1/6 + 1/6))
-cat("The 95% CI for the diff. between Enrofloxacin and Control is (",
-    format(lower_ci, digits = 3), ",", 
+lower_ci <- ( est1 - est2 ) - q1*sqrt(MSW * (1/12 + 1/14))
+upper_ci <- ( est1 - est2 ) + q1*sqrt(MSW * (1/12 + 1/14))
+cat("The 95% CI for the diff. between Linseed and Soybean is (",
+    format(lower_ci, digits = 3), ",",
     format(upper_ci, digits = 3), ").", sep="")
 ```
 
-## Enrofloxacin vs. Control
+## Linseed vs. Soybean
 
 ### Python code
 
 ```{python py-pairwise}
 # Python
-est1  = heifers_lm.params.iloc[2] - heifers_lm.params.iloc[1]
-MSW = heifers_lm.mse_resid
-df = heifers_lm.df_resid
+est1  = chickwts_lm.params.iloc[2] - chickwts_lm.params.iloc[4]
+MSW = chickwts_lm.mse_resid
+df = chickwts_lm.df_resid
 q1 = -stats.t.ppf(0.025, df)
 
-lower_ci = est1 - q1*np.sqrt(MSW * (1/6 + 1/6))
-upper_ci = est1 + q1*np.sqrt(MSW * (1/6 + 1/6))
-print(f"""The 95% CI for the diff. between Enrofloxacin and control is
-({lower_ci:.3f}, {upper_ci:.3f}).""") 
+lower_ci = est1 - q1*np.sqrt(MSW * (1/12 + 1/14))
+upper_ci = est1 + q1*np.sqrt(MSW * (1/12 + 1/14))
+print(f"""The 95% CI for the diff. between Linseed and Soybean is
+({lower_ci:.3f}, {upper_ci:.3f}).""")
 ```
+
+## Linseed vs. Soybean
+
+* The 95% confidence interval contains the value 0.
+* At the 5% level, we do not reject the null hypothesis that the `linseed` and
+  `soybean` means are equal.
 
 ## Contrast Estimation {.smaller}
 
@@ -342,25 +355,24 @@ t_{n-k, \alpha/2}  \times
 \sqrt{MS_W \sum_{i=1}^k \frac{c_i^2}{n_i} }
 $$
 
-## Contrast in Antibiotics data {.smaller}
+## Contrast in Chicken Weights data {.smaller}
 
 ### Comparing collection of groups
 
-Let sub-group 1 consist of Ivermectin and Fenbendazole. 
-Here is how we can compute a confidence interval for the difference between 
-this sub-group, and Enrofloxacin.
+Let sub-group (A) consist of `casein` and `meatmeal` - the animal-based feeds.
+Here is how we can compute a confidence interval for the difference between
+this sub-group, and the sub-group consisting of the remaining feeds (all
+plant-based).
 
-## Contrast in Antibiotics data {.smaller}
+## Contrast in Chicken Weights data {.smaller}
 
-### R code 
+### R code
 
 ```{r r-contrast-a}
-c1 <- c(-1, 0.5, 0.5)
-n_vals <- c(6, 6, 6)
-L <- sum(c1*est_coef[3:5])
+c1 <- c(0.5, -0.25, -0.25, 0.5, -0.25, -0.25)
+n_vals <- c(12, 10, 12, 11, 14, 12)
+L <- sum(c1*c(0, est_coef[-1]))
 
-#MSW <- summary_out[[1]]$`Mean Sq`[2]
-#df <- summary_out[[1]]$Df[2]
 se1 <- sqrt(MSW * sum( c1^2 / n_vals ) )
 
 q1 <- qt(0.025, df, 0, lower.tail = FALSE)
@@ -368,30 +380,21 @@ q1 <- qt(0.025, df, 0, lower.tail = FALSE)
 lower_ci <- L - q1*se1
 upper_ci <- L + q1*se1
 cat("The 95% CI for the diff. between the two groups is (",
-    format(lower_ci, digits = 2), ",", 
+    format(lower_ci, digits = 2), ",",
     format(upper_ci, digits = 2), ").", sep="")
 ```
 
-## Contrast in Antibiotics data {.smaller}
+## Contrast in Chicken Weights data {.smaller}
 
-### R code 
-
-```{r r-contrast-b}
-cat("The 95% CI for the diff. between the two groups is (",
-    format(lower_ci, digits = 2), ",", format(upper_ci, digits = 2), ").", sep="")
-```
-
-## Contrast in Antibiotics data {.smaller}
-
-### Python code 
+### Python code
 
 ```{python py-contrast}
-c1 = np.array([-1, 0.5, 0.5])
-n_vals = np.array([6, 6, 6,])
-L = np.sum(c1 * heifers_lm.params.iloc[2:5])
+c1 = np.array([0.5, -0.25, -0.25, 0.5, -0.25, -0.25])
+n_vals = np.array([12, 10, 12, 11, 14, 12])
+L = np.sum(c1 * np.concatenate(([0], chickwts_lm.params.iloc[1:].to_numpy())))
 
-MSW = heifers_lm.mse_resid
-df = heifers_lm.df_resid
+MSW = chickwts_lm.mse_resid
+df = chickwts_lm.df_resid
 q1 = -stats.t.ppf(0.025, df)
 se1 = np.sqrt(MSW*np.sum(c1**2 / n_vals))
 
@@ -404,8 +407,9 @@ print(f"The 95% CI for the diff. between the two groups is ({lower_ci:.3f}, {upp
 
 * Suppose we wish to perform $m$ pairwise comparisons, either as a test or 
   by computing confidence intervals. 
-* If we wish to maintain the significance level of each test at $\alpha$, then
-  we should perform each of the $m$ tests/confidence intervals at $\alpha/m$.
+* If we wish to keep the family-wise error rate (the probability of at least one
+  false positive across all $m$ tests) at $\alpha$, then we should perform each
+  of the $m$ tests/confidence intervals at $\alpha/m$.
 
 
 ## Tukey HSD
@@ -413,7 +417,7 @@ print(f"The 95% CI for the diff. between the two groups is ({lower_ci:.3f}, {upp
 ### R code 
 
 ```{r r-tukey}
-TukeyHSD(aov(heifers_lm), ordered = TRUE)
+TukeyHSD(aov(chickwts_lm), ordered = TRUE)
 ```
 
 ## Tukey HSD
@@ -423,7 +427,7 @@ TukeyHSD(aov(heifers_lm), ordered = TRUE)
 ```{python py-tukey-1a}
 import statsmodels.stats.multicomp as mc
 
-cp = mc.MultiComparison(heifers.org, heifers.type)
+cp = mc.MultiComparison(chickwts.weight, chickwts.feed)
 tk = cp.tukeyhsd()
 ```
 
@@ -468,7 +472,7 @@ This test should only be used if $n_i \ge 5$ for all groups.
 ### R code 
 
 ```{r r-kw}
-kruskal.test(heifers$org, heifers$type)
+kruskal.test(chickwts$weight, chickwts$feed)
 ```
 
 ## Kruskal-Wallis Test
@@ -476,7 +480,7 @@ kruskal.test(heifers$org, heifers$type)
 ### Python code
 
 ```{python py-kw}
-out = [x[1] for x in heifers.org.groupby(heifers.type)]
+out = [x[1] for x in chickwts.weight.groupby(chickwts.feed)]
 stats.kruskal(*out)
 ```
 
@@ -484,4 +488,4 @@ stats.kruskal(*out)
 
 ### SAS output
 
-![](../figs/sas_kruskal_wallis.png){width="60%" fig-align="center"}
+![](../figs/sas_chickwts_kruskal_wallis.png){width="60%" fig-align="center"}

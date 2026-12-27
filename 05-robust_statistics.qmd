@@ -382,11 +382,11 @@ value $\gamma \in (0, 0.2]$.  To calculate the Winsorised mean from a sample
 $X_1, X_2, \ldots, X_n$, we use the following algorithm:
 
 1. Compute the value $g = \lfloor \gamma n \rfloor$.
-2. Replace the smallest $g$ values in the sample with $X_{(g)}$ and the largest 
-   $g$ values with $X_{(n-g+1)}$.
+2. Replace the smallest $g$ values in the sample with $X_{(g+1)}$ and the largest 
+   $g$ values with $X_{(n-g)}$.
 3. Compute the arithmetic mean of the resulting $n$ values.
 $$
-X_w = \frac{g\cdot X_{(g)} + X_{(g+1)} + \cdots + X_{(n-g)} + g \cdot X_{(n-g+1)}}{n}
+X_w = \frac{g\cdot X_{(g+1)} + X_{(g+1)} + \cdots + X_{(n-g)} + g \cdot X_{(n-g)}}{n}
 $$
 
 ::: {.callout-important}
@@ -586,8 +586,8 @@ isolate value 28.95. They are more indicative of the general set of observations
 
 ::: {style="background-color: #D5D1D1; padding: 20px" #exm-self-2}
 
-### Scale Estimates: Copper Dataset
-\index{Copper!robust scale}
+### Scale Estimates: Self-awareness Dataset
+\index{Self-awareness!robust scale}
 
 Now we turn the scale estimators for the self-awareness dataset.
 

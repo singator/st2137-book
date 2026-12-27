@@ -59,6 +59,6 @@ Vik
 - Author website: <https://blog.nus.edu.sg/stavg/textbooks/>
 
 © 2025 Vik Gopal, Daisy Pham Thi Kim Cuc. This book is licensed under 
-Creative Commons Attribution 4.0 International (CC BY-SA 4.0). You are free to share 
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). You are free to share 
 and adapt with attribution. Code snippets are licensed under the MIT License. 
 See the repository’s LICENSE and LICENSE-CODE.

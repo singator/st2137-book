@@ -24,10 +24,10 @@ library(knitr)
 *  S was designed to enable detailed statistical analysis, facilitate data exploration through 
    sorting and plotting, and function as a complex arithmetic and programming tool.
 *  Due to the high cost of S's evolved version, S-PLUS, Ross Ihaka and Robert Gentleman at the University of Auckland developed R as a more accessible alternative.
-*  R was first released on 29 Feb 2000, with its latest version as of December 2023 being 4.3.2.
+*  R was first released on 29 Feb 2000, with its latest version as of December 2026 being 4.6.2.
 
 ::: {.callout-important}
-For our class, please ensure that you have version 4.5.1 or later.
+For our class, please ensure that you have version 4.6.1 or later.
 :::
 
 ## Rstudio interface {.smaller}
@@ -159,7 +159,7 @@ ab_col
 
 ## Dataframes
 
-A datafame is a tabular object, like a matrix, but the columns can be of
+A dataframe is a tabular object, like a matrix, but the columns can be of
 different types; some can be numeric and some can be character, for instance. 
 
 Think of a dataframe as an object with rows and columns: 

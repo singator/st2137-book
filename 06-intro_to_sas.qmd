@@ -443,7 +443,7 @@ selecting the two variables, we check the appropriate box to obtain @fig-sas-tau
 ![SAS: Categorical variables' association, Walc by Dalc](figs/sas_stud_tau-01.png){#fig-sas-tau-01 fig-align="center" out-width=60%}
 
 You may observe that the particular associations computed and returned are similar
-to those by the `Desc` R package that we used in @exm-chest-pain-4.
+to those by the `Desc` R package that we used in @exm-job-income-1.
 
 :::
 

@@ -213,7 +213,7 @@ data2[(data2.Gender == "M") & (data2.CA2 > 85)]
 
 ## General syntax for loops
 
-* Python iterates very welll.
+* Python iterates very well.
 * Here is the general syntax:
 
 ```{python iter-1}

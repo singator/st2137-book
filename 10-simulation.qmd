@@ -127,7 +127,7 @@ Also take note of the following properties of the sample mean and variance:
 
 ### Sample Estimates
 
-It can be shown that both the sample mean and sample standard deviation are 
+It can be shown that both the sample mean and sample variance are
 unbiased estimators.
 $$
 E(\bar{X}) = E(X), \quad E(s^2) = \sigma^2
@@ -240,7 +240,7 @@ rng = np.random.default_rng(2137)
 fig, ax = plt.subplots(1, 3, figsize=(8,4))
 
 ax1 = plt.subplot(131)
-r = gamma.rvs(2, 3, size=50, random_state=rng)
+r = gamma.rvs(2, scale=1/3, size=50, random_state=rng)
 ax1.hist(r);
 
 ax1 = plt.subplot(132)
@@ -383,8 +383,8 @@ lambda_ = 0.5
 for i in range(100):
     X = poisson.rvs(0.5, size=n, random_state=rng)
     Xbar = X.mean()
-    s = X.std()
-    t = norm.ppf(0.975)
+    s = X.std(ddof=1)
+    t = stats.t.ppf(0.975, n-1)
     CI = [Xbar - t*s/np.sqrt(n), Xbar + t*s/np.sqrt(n)]
     if CI[0] < lambda_ and CI[1] > lambda_:
         output_vec[i] = 1
@@ -518,7 +518,7 @@ The next section introduces two techniques that are based on resampling the data
 
 ### Permutation Test {#sec-perm-test}
 
-Consider the two-sample t-test that we introduced in topic 06. This parametric 
+Consider the two-sample t-test that we introduced in topic 7. This parametric 
 test requires us to check if the data from the two groups came from Normal distributions.
 The non-parametric version requires each group to have at least 10 observations.
 What if our data satisfies neither criteria? 

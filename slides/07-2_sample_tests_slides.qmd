@@ -95,7 +95,7 @@ $$
 abl <- read.csv("data/abalone_sub.csv")
 x <- abl$viscera[abl$gender == "M"]
 y <- abl$viscera[abl$gender == "F"]
-t.test(x, y)
+t.test(x, y, var.equal=TRUE)
 ```
 
 ## Abalone Measurements
@@ -218,12 +218,12 @@ $$
 
 \begin{eqnarray*}
 H_0: & \text{ Data follows a Normal distribution} \\
-H_1: & \text{ Data follows a Normal distribution} 
+H_1: & \text{ Data does not follow a Normal distribution} 
 \end{eqnarray*}
 
 * You can read more about them in the references, but take note that applying
   multiple tests leads to a higher Type I error. 
-* Moreover, a large small sample size will almost always reject $H_0$ because 
+* Moreover, a large sample size will almost always reject $H_0$ because 
   small deviations are being classed as significant. 
 * I advocate a more graphical approach in assessing Normality.
 
@@ -515,24 +515,24 @@ H_1 &: & \text{median of $D_i$ is not 0.}
 * Ignoring pairs for which $D_i = 0$, we rank the remaining observations from 
   1 for the pair with the smallest absolute value, up to $n$ for the pair with 
   the largest absolute value (assuming no ties).
-* We then compute $R_1$, the sum of ranks for the positive $D_i$. 
+* We then compute $R_2$, the sum of ranks for the positive $D_i$. 
 * Under $H_0$, it can be shown that 
 
 $$
-E(R_1) = m(m+1)/4
+E(R_2) = m(m+1)/4
 $$
 where $m$ is the number of of non-zero differences.
 
 ## Formal Set-up (Test Statistic) {.smaller}
 
-Thus the test statistic is a comparison of $R_1$ with the above expected value:
+Thus the test statistic is a comparison of $R_2$ with the above expected value:
 
 $$
 W_2 = \begin{cases}
-\frac{\left|R_1 - \frac{n(n + 1)}{4} \right| - \frac{1}{2}}{\sqrt{n (n+1)(2n + 1)/24}}, & R_1 \ne \frac{n(n + 1)}{4} \text{ and no ties} \\
-\frac{\left|R_1 - \frac{n(n+1)}{4} \right| - \frac{1}{2}}{\sqrt{n (n+1)(2n+1)/(24 - 
-\sum_{i=1}^g (t^3_i - t_i) / 48 )}}, & R_1 \ne \frac{n (n + 1)}{4} \text{ and ties present} \\
-0, & R_1 = \frac{n (n + 1)}{4} 
+\frac{\left|R_2 - \frac{n(n + 1)}{4} \right| - \frac{1}{2}}{\sqrt{n (n+1)(2n + 1)/24}}, & R_2 \ne \frac{n(n + 1)}{4} \text{ and no ties} \\
+\frac{\left|R_2 - \frac{n(n+1)}{4} \right| - \frac{1}{2}}{\sqrt{n (n+1)(2n+1)/24 -
+\sum_{i=1}^g (t^3_i - t_i) / 48}}, & R_2 \ne \frac{n (n + 1)}{4} \text{ and ties present} \\
+0, & R_2 = \frac{n (n + 1)}{4} 
 \end{cases}
 $$
 where $g$ denotes the number of tied groups, and $t_i$ refers to the number of 

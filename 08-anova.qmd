@@ -544,9 +544,9 @@ false positive increases greatly.
 
 The simplest method for correcting for multiple comparisons is to use the Bonferroni 
 correction. Suppose we wish to perform $m$ pairwise comparisons, either as a test or 
-by computing confidence intervals. If we wish to maintain the significance level
-of each test at $\alpha$, then we should perform each of the $m$ tests or confidence 
-intervals at $\alpha/m$.
+by computing confidence intervals. If we wish to keep the family-wise error rate
+(the probability of at least one false positive across all $m$ tests) at $\alpha$,
+then we should perform each of the $m$ tests or confidence intervals at $\alpha/m$.
 
 ### TukeyHSD
 

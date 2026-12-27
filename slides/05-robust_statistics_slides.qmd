@@ -269,11 +269,11 @@ $$ {#eq-tm-pop}
   value $\gamma \in (0, 0.2]$.  
 
   1. Compute the value $g = \lfloor \gamma n \rfloor$.
-  2. Replace the smallest $g$ values in the sample with $X_{(g)}$ and the largest 
-     $g$ values with $X_{(n-g+1)}$.
+  2. Replace the smallest $g$ values in the sample with $X_{(g+1)}$ and the largest 
+     $g$ values with $X_{(n-g)}$.
   3. Compute the arithmetic mean of the resulting $n$ values.
   $$
-  X_w = \frac{g\cdot X_{(g)} + X_{(g+1)} + \cdots + X_{(n-g)} + g \cdot X_{(n-g+1)}}{n}
+  X_w = \frac{g\cdot X_{(g+1)} + X_{(g+1)} + \cdots + X_{(n-g)} + g \cdot X_{(n-g)}}{n}
   $$
 
 ## Take note:  {.smaller}
@@ -303,7 +303,7 @@ $$
 P(|X - q_{f,0.5} | \le w) = 0.5
 $$
 * We refer to $w$ as $MAD(X)$. 
-* It is the median of the distribution associated with $X - q_{f,0.5}$.
+* It is the median of the distribution associated with $|X - q_{f,0.5}|$.
 * If observations are truly from a Normal distribution, MAD does not estimate
   $\sigma$. 
 
@@ -339,7 +339,7 @@ $$
 \begin{eqnarray*}
 P(-q / \sigma \le Z \le q / \sigma) &=& 0.5 \\
 1 - 2 \times \Phi(-q / \sigma) &=& 0.5 \\
--q / \sigma &=& -0.6745 \sigma \\
+-q / \sigma &=& -0.6745 \\
 q &=& 0.6745 \sigma
 \end{eqnarray*}
 
