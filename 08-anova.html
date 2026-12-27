@@ -100,7 +100,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f9fd2b6d32c5b83291df57c280148a8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2b3a058f3f598cb5398490cdc55809d4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -128,14 +128,14 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-37NYQNXWRB"></script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-J93EWPPL3L"></script>
 
 <script type="text/plain" cookie-consent="tracking">
 
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-37NYQNXWRB', { 'anonymize_ip': true});
+gtag('config', 'G-J93EWPPL3L', { 'anonymize_ip': true});
 </script>
 
 <script type="text/javascript" charset="UTF-8">
@@ -344,42 +344,41 @@ window.Quarto = {
 <p>In the previous topic, we learned how to run two-sample <span class="math inline">\(t\)</span>-tests. The objective of these procedures is to compare the means from two groups. Frequently, however, the means of more than two groups need to be compared.</p>
 <p>In this topic, we introduce the <em>one-way analysis of variance</em> (ANOVA). It generalises the <span class="math inline">\(t\)</span>-test methodology to more than 2 groups. Hypothesis tests in the ANOVA framework require the assumption of Normality. When this does not hold, we turn to the Kruskal-Wallis test - a non-parametric version of ANOVA, to compare distributions between groups.</p>
 <p>While the <span class="math inline">\(F\)</span>-test in ANOVA provides a determination of whether or not the group means are different, in practice, we would always want to follow up with specific comparisons between groups as well. This chapter also covers how we can construct confidence intervals in those cases.</p>
-<div id="exm-antibiotics-1" class="theorem example" style="background-color: #D5D1D1; padding: 20px">
-<p><span class="theorem-title"><strong>Example 8.1 (Effect of Antibiotics)</strong></span> </p>
-<p>The following example is taken from <span class="citation" data-cites="ekstrom2015statistical">Ekstrøm and Sørensen (<a href="references.html#ref-ekstrom2015statistical" role="doc-biblioref">2015</a>)</span>. An experiment with dung from heifers<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> was carried out in order to explore the influence of antibiotics on the decomposition of dung organic material. As part of the experiment, 36 heifers were randomly assigned into six groups.</p>
-<p>Antibiotics of different types were added to the feed for heifers in five of the groups. The remaining group served as a control group. A bag of dung from each heifer was dug into the soil, and after 8 weeks, the amount of organic material remaining in each bag was measured.</p>
-<p><a href="#fig-heifers-bp" class="quarto-xref">Figure&nbsp;<span>8.1</span></a> contains a boxplot of the data from each group.</p>
+<div id="exm-chickwts-1" class="theorem example" style="background-color: #D5D1D1; padding: 20px">
+<p><span class="theorem-title"><strong>Example 8.1 (Effect of Feed Types on Chicken Weights)</strong></span> </p>
+<p>The following dataset is one of the datasets that comes with R. It is the result of an experiment to understand how the type of feed affects the growth rate of chickens. As part of the experiment, newly hatched chicks were randomly allocated into six groups, and each group was given a different feed supplement. The dataset records their weight in grams after six weeks, along with the feed type.</p>
+<p><a href="#fig-chickwts-bp" class="quarto-xref">Figure&nbsp;<span>8.1</span></a> contains a boxplot of the data from each group.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-heifers-bp" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="ht" data-fig-align="center">
+<div id="fig-chickwts-bp" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-pos="ht">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-heifers-bp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="08-anova_files/figure-html/fig-heifers-bp-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" data-fig-pos="ht" width="672">
+<div aria-describedby="fig-chickwts-bp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08-anova_files/figure-html/fig-chickwts-bp-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" data-fig-pos="ht" width="672">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-heifers-bp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.1: Boxplot for heifers data
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-chickwts-bp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.1: Boxplot for chickwts data
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Compared to the control group, it does appear that the median organic weight of the dung from the other heifer groups is higher. The following table displays the mean, standard deviation, and count from each group:</p>
+<p>The <code>casein</code> and <code>sunflower</code> groups appear to have the highest weights, while the <code>horsebean</code> group is clearly the lowest. The spread within each group appears to be roughly similar. The following table displays the mean, standard deviation, and count from each group:</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>      type  mean    sd count
-1  Control 2.603 0.119     6
-2  Alfacyp 2.895 0.117     6
-3 Enroflox 2.710 0.162     6
-4 Fenbenda 2.833 0.124     6
-5 Ivermect 3.002 0.109     6
-6 Spiramyc 2.855 0.054     4</code></pre>
+<pre><code>       feed    mean     sd count
+1    casein 323.583 64.434    12
+2 horsebean 160.200 38.626    10
+3   linseed 218.750 52.236    12
+4  meatmeal 276.909 64.901    11
+5   soybean 246.429 54.129    14
+6 sunflower 328.917 48.836    12</code></pre>
 </div>
 </div>
-<p>Observe that the Spiramycin group only yielded 4 readings instead of 6. Our goal in this topic is to apply a technique for assessing if group means are statistically different from one another. Here are the specific analyses that we shall carry out:</p>
+<p>Our goal in this topic is to apply a technique for assessing if group means are statistically different from one another. Here are the specific analyses that we shall carry out:</p>
 <ol type="1">
-<li>Is there any significant difference, at 5% level, between the mean decomposition level of the groups?</li>
-<li>At 5% level, is the mean level for Enrofloxacin different from the control group?</li>
-<li>Pharmacologically speaking, Ivermectin and Fenbendazole are similar to each other. Let us call this sub-group (A). They work differently than Enrofloxacin. At 5% level, is there a significant difference between the mean from sub-group A and Enrofloxacin?</li>
+<li>Is there any significant difference, at 5% level, between the mean weight of the groups?</li>
+<li>At 5% level, is the mean weight for <code>linseed</code> different from the <code>soybean</code> group? Both of these feed types are plant-based feeds.</li>
+<li><code>casein</code> and <code>meatmeal</code> are animal-based feeds. Let us call this sub-group (A), and refer to the remaining plant-based sub-group as sub-group (B). At 5% level, is there a significant difference between the mean from sub-group A and the mean from sub-group B?</li>
 </ol>
 </div>
 </section>
@@ -459,28 +458,26 @@ Y_{ij} - \overline{Y_i}
 \]</span> The distribution of these residuals should be checked for Normality.</li>
 <li><em>The variance within each group is the same.</em> In ANOVA, the <span class="math inline">\(MS_W\)</span> is a pooled estimate (across the groups) that is used; in order for this to be valid, the variance within each group should be identical. Just as in the 2-sample situation, we shall avoid separate hypotheses tests and proceed with the rule-of-thumb that if the ratio of the largest to smallest standard deviation is less than 2, we can proceed with the analysis.</li>
 </ol>
-<div id="exm-antibiotics-2" class="theorem example" style="background-color: #D5D1D1; padding: 20px">
-<p><span class="theorem-title"><strong>Example 8.2 (F-test for Heifers Data)</strong></span> </p>
-<p>We begin by applying the overall <span class="math inline">\(F\)</span>-test to the heifers data, to assess if there is any significant difference between the means.</p>
+<div id="exm-chickwts-2" class="theorem example" style="background-color: #D5D1D1; padding: 20px">
+<p><span class="theorem-title"><strong>Example 8.2 (F-test for Chicken Weights Data)</strong></span> </p>
+<p>We begin by applying the overall <span class="math inline">\(F\)</span>-test to the chicken weights data, to assess if there is any significant difference between the means.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">SAS output</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1"></a><span class="co">#R </span></span>
-<span id="cb2-2"><a href="#cb2-2"></a>heifers <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/antibio.csv"</span>)</span>
-<span id="cb2-3"><a href="#cb2-3"></a>u_levels <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(heifers<span class="sc">$</span>type))</span>
-<span id="cb2-4"><a href="#cb2-4"></a>heifers<span class="sc">$</span>type <span class="ot">&lt;-</span> <span class="fu">factor</span>(heifers<span class="sc">$</span>type, </span>
-<span id="cb2-5"><a href="#cb2-5"></a>                       <span class="at">levels=</span>u_levels[<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>)])</span>
-<span id="cb2-6"><a href="#cb2-6"></a>heifers_lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(org <span class="sc">~</span> type, <span class="at">data=</span>heifers)</span>
-<span id="cb2-7"><a href="#cb2-7"></a><span class="fu">anova</span>(heifers_lm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a href="#cb2-2"></a>chickwts <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/chickwts.csv"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3"></a>chickwts<span class="sc">$</span>feed <span class="ot">&lt;-</span> <span class="fu">factor</span>(chickwts<span class="sc">$</span>feed)</span>
+<span id="cb2-4"><a href="#cb2-4"></a>chickwts_lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(weight <span class="sc">~</span> feed, <span class="at">data=</span>chickwts)</span>
+<span id="cb2-5"><a href="#cb2-5"></a><span class="fu">anova</span>(chickwts_lm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Analysis of Variance Table
 
-Response: org
-          Df  Sum Sq  Mean Sq F value    Pr(&gt;F)    
-type       5 0.59082 0.118165  7.9726 8.953e-05 ***
-Residuals 28 0.41500 0.014821                      
+Response: weight
+          Df Sum Sq Mean Sq F value    Pr(&gt;F)    
+feed       5 231129   46226  15.365 5.936e-10 ***
+Residuals 65 195556    3009                      
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -495,28 +492,29 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <span id="cb4-5"><a href="#cb4-5"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
 <span id="cb4-6"><a href="#cb4-6"></a><span class="im">from</span> statsmodels.formula.api <span class="im">import</span> ols</span>
 <span id="cb4-7"><a href="#cb4-7"></a></span>
-<span id="cb4-8"><a href="#cb4-8"></a>heifers <span class="op">=</span> pd.read_csv(<span class="st">"data/antibio.csv"</span>)</span>
-<span id="cb4-9"><a href="#cb4-9"></a>heifer_lm <span class="op">=</span> ols(<span class="st">'org ~ type'</span>, data<span class="op">=</span>heifers).fit()</span>
-<span id="cb4-10"><a href="#cb4-10"></a>anova_tab <span class="op">=</span> sm.stats.anova_lm(heifer_lm, <span class="bu">type</span><span class="op">=</span><span class="dv">3</span>,)</span>
+<span id="cb4-8"><a href="#cb4-8"></a>chickwts <span class="op">=</span> pd.read_csv(<span class="st">"data/chickwts.csv"</span>)</span>
+<span id="cb4-9"><a href="#cb4-9"></a>chickwts_lm <span class="op">=</span> ols(<span class="st">'weight ~ feed'</span>, data<span class="op">=</span>chickwts).fit()</span>
+<span id="cb4-10"><a href="#cb4-10"></a>anova_tab <span class="op">=</span> sm.stats.anova_lm(chickwts_lm, typ<span class="op">=</span><span class="dv">3</span>)</span>
 <span id="cb4-11"><a href="#cb4-11"></a><span class="bu">print</span>(anova_tab)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>            df    sum_sq   mean_sq         F   PR(&gt;F)
-type       5.0  0.590824  0.118165  7.972558  0.00009
-Residual  28.0  0.415000  0.014821       NaN      NaN</code></pre>
+<pre><code>                 sum_sq    df           F        PR(&gt;F)
+Intercept  1.256474e+06   1.0  417.633858  5.325090e-30
+feed       2.311292e+05   5.0   15.364800  5.936420e-10
+Residual   1.955560e+05  65.0         NaN           NaN</code></pre>
 </div>
 </div>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figs/sas_anova_f_test.png" class="img-fluid figure-img" style="width:70.0%"></p>
-<figcaption>SAS: F-test for heifers data</figcaption>
+<p><img src="figs/sas_chickwts_f_test.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>SAS: F-test for chickwts data</figcaption>
 </figure>
 </div>
 </div>
 </div>
 </div>
-<p>At the 5% significance level, we reject the null hypothesis to conclude that the group means are significantly different from one another. This answers question (1) from <a href="#exm-antibiotics-1" class="quarto-xref">Example&nbsp;<span>8.1</span></a>.</p>
+<p>At the 5% significance level, we reject the null hypothesis to conclude that the feed means are significantly different from one another. This answers question (1) from <a href="#exm-chickwts-1" class="quarto-xref">Example&nbsp;<span>8.1</span></a>.</p>
 <p>To extract the estimated parameters, we can use the following code:</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Python code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">SAS output</a></li></ul>
@@ -524,63 +522,63 @@ Residual  28.0  0.415000  0.014821       NaN      NaN</code></pre>
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1"></a><span class="co"># R</span></span>
-<span id="cb6-2"><a href="#cb6-2"></a><span class="fu">summary</span>(heifers_lm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-2"><a href="#cb6-2"></a><span class="fu">summary</span>(chickwts_lm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
-lm(formula = org ~ type, data = heifers)
+lm(formula = weight ~ feed, data = chickwts)
 
 Residuals:
      Min       1Q   Median       3Q      Max 
--0.29000 -0.06000  0.01833  0.07250  0.18667 
+-123.909  -34.413    1.571   38.170  103.091 
 
 Coefficients:
-             Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)   2.60333    0.04970  52.379  &lt; 2e-16 ***
-typeAlfacyp   0.29167    0.07029   4.150 0.000281 ***
-typeEnroflox  0.10667    0.07029   1.518 0.140338    
-typeFenbenda  0.23000    0.07029   3.272 0.002834 ** 
-typeIvermect  0.39833    0.07029   5.667  4.5e-06 ***
-typeSpiramyc  0.25167    0.07858   3.202 0.003384 ** 
+              Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)    323.583     15.834  20.436  &lt; 2e-16 ***
+feedhorsebean -163.383     23.485  -6.957 2.07e-09 ***
+feedlinseed   -104.833     22.393  -4.682 1.49e-05 ***
+feedmeatmeal   -46.674     22.896  -2.039 0.045567 *  
+feedsoybean    -77.155     21.578  -3.576 0.000665 ***
+feedsunflower    5.333     22.393   0.238 0.812495    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Residual standard error: 0.1217 on 28 degrees of freedom
-Multiple R-squared:  0.5874,    Adjusted R-squared:  0.5137 
-F-statistic: 7.973 on 5 and 28 DF,  p-value: 8.953e-05</code></pre>
+Residual standard error: 54.85 on 65 degrees of freedom
+Multiple R-squared:  0.5417,    Adjusted R-squared:  0.5064 
+F-statistic: 15.36 on 5 and 65 DF,  p-value: 5.936e-10</code></pre>
 </div>
 </div>
 </div>
 <div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1"></a><span class="co"># Python</span></span>
-<span id="cb8-2"><a href="#cb8-2"></a><span class="bu">print</span>(heifer_lm.summary())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-2"><a href="#cb8-2"></a><span class="bu">print</span>(chickwts_lm.summary())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                            OLS Regression Results                            
 ==============================================================================
-Dep. Variable:                    org   R-squared:                       0.587
-Model:                            OLS   Adj. R-squared:                  0.514
-Method:                 Least Squares   F-statistic:                     7.973
-Date:                Fri, 18 Dec 2026   Prob (F-statistic):           8.95e-05
-Time:                        05:10:40   Log-Likelihood:                 26.655
-No. Observations:                  34   AIC:                            -41.31
-Df Residuals:                      28   BIC:                            -32.15
+Dep. Variable:                 weight   R-squared:                       0.542
+Model:                            OLS   Adj. R-squared:                  0.506
+Method:                 Least Squares   F-statistic:                     15.36
+Date:                Sun, 27 Dec 2026   Prob (F-statistic):           5.94e-10
+Time:                        13:55:49   Log-Likelihood:                -381.94
+No. Observations:                  71   AIC:                             775.9
+Df Residuals:                      65   BIC:                             789.5
 Df Model:                           5                                         
 Covariance Type:            nonrobust                                         
-====================================================================================
-                       coef    std err          t      P&gt;|t|      [0.025      0.975]
-------------------------------------------------------------------------------------
-Intercept            2.8950      0.050     58.248      0.000       2.793       2.997
-type[T.Control]     -0.2917      0.070     -4.150      0.000      -0.436      -0.148
-type[T.Enroflox]    -0.1850      0.070     -2.632      0.014      -0.329      -0.041
-type[T.Fenbenda]    -0.0617      0.070     -0.877      0.388      -0.206       0.082
-type[T.Ivermect]     0.1067      0.070      1.518      0.140      -0.037       0.251
-type[T.Spiramyc]    -0.0400      0.079     -0.509      0.615      -0.201       0.121
+=====================================================================================
+                        coef    std err          t      P&gt;|t|      [0.025      0.975]
+-------------------------------------------------------------------------------------
+Intercept           323.5833     15.834     20.436      0.000     291.961     355.206
+feed[T.horsebean]  -163.3833     23.485     -6.957      0.000    -210.287    -116.480
+feed[T.linseed]    -104.8333     22.393     -4.682      0.000    -149.554     -60.112
+feed[T.meatmeal]    -46.6742     22.896     -2.039      0.046     -92.400      -0.948
+feed[T.soybean]     -77.1548     21.578     -3.576      0.001    -120.249     -34.061
+feed[T.sunflower]     5.3333     22.393      0.238      0.812     -39.388      50.054
 ==============================================================================
-Omnibus:                        2.172   Durbin-Watson:                   2.146
-Prob(Omnibus):                  0.338   Jarque-Bera (JB):                1.704
-Skew:                          -0.545   Prob(JB):                        0.427
-Kurtosis:                       2.876   Cond. No.                         6.71
+Omnibus:                        1.077   Durbin-Watson:                   1.714
+Prob(Omnibus):                  0.584   Jarque-Bera (JB):                1.103
+Skew:                          -0.189   Prob(JB):                        0.576
+Kurtosis:                       2.521   Cond. No.                         6.82
 ==============================================================================
 
 Notes:
@@ -591,50 +589,48 @@ Notes:
 <div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figs/sas_anova_heifer_group_means.png" class="img-fluid figure-img" style="width:70.0%"></p>
-<figcaption>SAS: Group summaries for heifers data</figcaption>
+<p><img src="figs/sas_anova_chickwts_group_means.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>SAS: Group summaries for chickwts data</figcaption>
 </figure>
 </div>
 </div>
 </div>
 </div>
-<p>When estimating, both R and Python set one of the <span class="math inline">\(\alpha_i\)</span> to be equal to 0. In the case of R, it is the coefficient for <code>Control</code>, since we set it as the first level in the factor. For Python, we can tell from the output that the constraint has been placed on the coefficient for <code>Alfacyp</code> (since it is missing).</p>
-<p>However, all estimates are group means are identical. From the R output, we can compute that the estimate of the mean for the <code>Alfacyp</code> group is <span class="math display">\[
-2.603 + 0.292 = 2.895
-\]</span> From the Python output, we can read off (the Intercept term) that the estimate for <code>Alfacyp</code> is precisely <span class="math display">\[
-2.895 + 0 = 2.895
+<p>When estimating, both R and Python set one of the <span class="math inline">\(\alpha_i\)</span> to be equal to 0. For both R and Python, it is the coefficient for <code>casein</code>, since alphabetically, it comes first.</p>
+<p>However, no matter which level we set as the reference, all group mean estimates are identical. From either output (R or Python), we can compute that the estimate of the mean for the <code>linseed</code> group is <span class="math display">\[
+323.58 - 104.83 = 218.75
 \]</span></p>
-<p>To check the assumptions, we can use the following code, which results in the two plots <a href="#fig-r-heifers-normality-1" class="quarto-xref">Figure&nbsp;<span>8.2</span></a> and <a href="#fig-r-heifers-normality-2" class="quarto-xref">Figure&nbsp;<span>8.3</span></a>.</p>
+<p>To check the assumptions, we can use the following code, which results in the two plots <a href="#fig-r-chickwts-normality-1" class="quarto-xref">Figure&nbsp;<span>8.2</span></a> and <a href="#fig-r-chickwts-normality-2" class="quarto-xref">Figure&nbsp;<span>8.3</span></a>.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">R code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Python code</a></li></ul>
 <div class="tab-content">
 <div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1"></a><span class="co"># R</span></span>
-<span id="cb10-2"><a href="#cb10-2"></a>r1 <span class="ot">&lt;-</span> <span class="fu">residuals</span>(heifers_lm)</span>
+<span id="cb10-2"><a href="#cb10-2"></a>r1 <span class="ot">&lt;-</span> <span class="fu">residuals</span>(chickwts_lm)</span>
 <span id="cb10-3"><a href="#cb10-3"></a><span class="fu">hist</span>(r1)</span>
 <span id="cb10-4"><a href="#cb10-4"></a><span class="fu">qqnorm</span>(r1); <span class="fu">qqline</span>(r1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-r-heifers-normality-1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-r-chickwts-normality-1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-r-heifers-normality-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="08-anova_files/figure-html/fig-r-heifers-normality-1.png" class="img-fluid figure-img" width="672">
+<div aria-describedby="fig-r-chickwts-normality-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08-anova_files/figure-html/fig-r-chickwts-normality-1.png" class="img-fluid figure-img" width="672">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-r-heifers-normality-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.2: R: Histogram for heifers
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-r-chickwts-normality-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.2: R: Histogram for chicken weights
 </figcaption>
 </figure>
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-r-heifers-normality-2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-r-chickwts-normality-2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-r-heifers-normality-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="08-anova_files/figure-html/fig-r-heifers-normality-2.png" class="img-fluid figure-img" width="672">
+<div aria-describedby="fig-r-chickwts-normality-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08-anova_files/figure-html/fig-r-chickwts-normality-2.png" class="img-fluid figure-img" width="672">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-r-heifers-normality-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.3: R: QQ-plot for heifers
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-r-chickwts-normality-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.3: R: QQ-plot for chicken weights
 </figcaption>
 </figure>
 </div>
@@ -649,14 +645,14 @@ Figure&nbsp;8.3: R: QQ-plot for heifers
 <span id="cb11-3"><a href="#cb11-3"></a></span>
 <span id="cb11-4"><a href="#cb11-4"></a>f, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">8</span>,<span class="dv">4</span>))</span>
 <span id="cb11-5"><a href="#cb11-5"></a>tmp <span class="op">=</span> plt.subplot(<span class="dv">121</span>)</span>
-<span id="cb11-6"><a href="#cb11-6"></a>heifer_lm.resid.hist()<span class="op">;</span></span>
+<span id="cb11-6"><a href="#cb11-6"></a>chickwts_lm.resid.hist()<span class="op">;</span></span>
 <span id="cb11-7"><a href="#cb11-7"></a>tmp <span class="op">=</span> plt.subplot(<span class="dv">122</span>)</span>
-<span id="cb11-8"><a href="#cb11-8"></a>sm.qqplot(heifer_lm.resid, line<span class="op">=</span><span class="st">"q"</span>, ax<span class="op">=</span>tmp)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-8"><a href="#cb11-8"></a>sm.qqplot(chickwts_lm.resid, line<span class="op">=</span><span class="st">"q"</span>, ax<span class="op">=</span>tmp)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="08-anova_files/figure-html/py-normality-1.png" class="img-fluid figure-img" width="768"></p>
-<figcaption>Py: Normality checks for heifers</figcaption>
+<figcaption>Py: Normality checks for chicken weights</figcaption>
 </figure>
 </div>
 </div>
@@ -664,6 +660,7 @@ Figure&nbsp;8.3: R: QQ-plot for heifers
 </div>
 </div>
 </div>
+<p>The histogram of the residuals is roughly symmetric, and the points in the QQ-plot lie close to the line, so there is no serious departure from Normality. As for the equal variance assumption, the summary table in <a href="#exm-chickwts-1" class="quarto-xref">Example&nbsp;<span>8.1</span></a> shows that the largest standard deviation (<code>meatmeal</code>, 64.90) and the smallest (<code>horsebean</code>, 38.63) have a ratio of about 1.68. Since this is less than 2, the rule-of-thumb is satisfied, and the pooled estimate <span class="math inline">\(MS_W\)</span> is reasonable for this dataset.</p>
 <p>For SAS, we have to create a new column containing the residuals in a temporary dataset before creating these plots.</p>
 </div>
 </section>
@@ -684,79 +681,68 @@ t_{n-k, \alpha/2}  \times
 \sqrt{MS_W \left( \frac{1}{n_{i_1}} + \frac{1}{n_{i_2}} \right) }
 \]</span></li>
 </ol>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Important
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>If you notice from the output in <a href="#exm-antibiotics-1" class="quarto-xref">Example&nbsp;<span>8.1</span></a>, the rule-of-thumb regarding standard deviations has not been satisfied. The ratio of largest to smallest standard deviations is slightly more than 2. Hence we should in fact switch to the non-parametric version of the test; the pooled estimate of the variance may not be valid. However, we shall proceed with this dataset just to demonstrate the next few techniques, instead of introducing a new dataset.</p>
-</div>
-</div>
-<div id="exm-antibiotics-3" class="theorem example" style="background-color: #D5D1D1; padding: 20px">
-<p><span class="theorem-title"><strong>Example 8.3 (Enrofloxacin vs.&nbsp;Control)</strong></span> </p>
-<p>Let us attempt to answer question (2) from the set of questions earlier in <a href="#exm-antibiotics-1" class="quarto-xref">Example&nbsp;<span>8.1</span></a>.</p>
+<div id="exm-chickwts-3" class="theorem example" style="background-color: #D5D1D1; padding: 20px">
+<p><span class="theorem-title"><strong>Example 8.3 (Linseed vs.&nbsp;Soybean)</strong></span> </p>
+<p>Let us attempt to answer question (2) from the set of questions earlier in <a href="#exm-chickwts-1" class="quarto-xref">Example&nbsp;<span>8.1</span></a>.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">R code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">Python code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-3" role="tab" aria-controls="tabset-4-3" aria-selected="false" href="">SAS code</a></li></ul>
 <div class="tab-content">
 <div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1"></a><span class="co"># R </span></span>
-<span id="cb12-2"><a href="#cb12-2"></a>summary_out <span class="ot">&lt;-</span> <span class="fu">anova</span>(heifers_lm)</span>
-<span id="cb12-3"><a href="#cb12-3"></a>est_coef <span class="ot">&lt;-</span> <span class="fu">coef</span>(heifers_lm)</span>
-<span id="cb12-4"><a href="#cb12-4"></a>est1  <span class="ot">&lt;-</span> <span class="fu">unname</span>(est_coef[<span class="dv">3</span>]) <span class="co"># coefficient for Enrofloxacin</span></span>
-<span id="cb12-5"><a href="#cb12-5"></a>MSW <span class="ot">&lt;-</span> summary_out<span class="sc">$</span><span class="st">`</span><span class="at">Mean Sq</span><span class="st">`</span>[<span class="dv">2</span>]</span>
-<span id="cb12-6"><a href="#cb12-6"></a>df <span class="ot">&lt;-</span> summary_out<span class="sc">$</span>Df[<span class="dv">2</span>]</span>
-<span id="cb12-7"><a href="#cb12-7"></a>q1 <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.025</span>, df, <span class="dv">0</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb12-8"><a href="#cb12-8"></a></span>
-<span id="cb12-9"><a href="#cb12-9"></a>lower_ci <span class="ot">&lt;-</span> est1 <span class="sc">-</span> q1<span class="sc">*</span><span class="fu">sqrt</span>(MSW <span class="sc">*</span> (<span class="dv">1</span><span class="sc">/</span><span class="dv">6</span> <span class="sc">+</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>))</span>
-<span id="cb12-10"><a href="#cb12-10"></a>upper_ci <span class="ot">&lt;-</span> est1 <span class="sc">+</span> q1<span class="sc">*</span><span class="fu">sqrt</span>(MSW <span class="sc">*</span> (<span class="dv">1</span><span class="sc">/</span><span class="dv">6</span> <span class="sc">+</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>))</span>
-<span id="cb12-11"><a href="#cb12-11"></a><span class="fu">cat</span>(<span class="st">"The 95% CI for the diff. between Enrofloxacin and Control is ("</span>,</span>
-<span id="cb12-12"><a href="#cb12-12"></a>    <span class="fu">format</span>(lower_ci, <span class="at">digits =</span> <span class="dv">3</span>), <span class="st">","</span>, </span>
-<span id="cb12-13"><a href="#cb12-13"></a>    <span class="fu">format</span>(upper_ci, <span class="at">digits =</span> <span class="dv">3</span>), <span class="st">")."</span>, <span class="at">sep=</span><span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-2"><a href="#cb12-2"></a>summary_out <span class="ot">&lt;-</span> <span class="fu">anova</span>(chickwts_lm)</span>
+<span id="cb12-3"><a href="#cb12-3"></a>est_coef <span class="ot">&lt;-</span> <span class="fu">coef</span>(chickwts_lm)</span>
+<span id="cb12-4"><a href="#cb12-4"></a>est1  <span class="ot">&lt;-</span> <span class="fu">unname</span>(est_coef[<span class="dv">3</span>]) <span class="co"># coefficient for Linseed</span></span>
+<span id="cb12-5"><a href="#cb12-5"></a>est2  <span class="ot">&lt;-</span> <span class="fu">unname</span>(est_coef[<span class="dv">5</span>]) <span class="co"># coefficient for Soybean</span></span>
+<span id="cb12-6"><a href="#cb12-6"></a>MSW <span class="ot">&lt;-</span> summary_out<span class="sc">$</span><span class="st">`</span><span class="at">Mean Sq</span><span class="st">`</span>[<span class="dv">2</span>]</span>
+<span id="cb12-7"><a href="#cb12-7"></a>df <span class="ot">&lt;-</span> summary_out<span class="sc">$</span>Df[<span class="dv">2</span>]</span>
+<span id="cb12-8"><a href="#cb12-8"></a>q1 <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.025</span>, df, <span class="dv">0</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb12-9"><a href="#cb12-9"></a></span>
+<span id="cb12-10"><a href="#cb12-10"></a>lower_ci <span class="ot">&lt;-</span> ( est1 <span class="sc">-</span> est2 ) <span class="sc">-</span> q1<span class="sc">*</span><span class="fu">sqrt</span>(MSW <span class="sc">*</span> (<span class="dv">1</span><span class="sc">/</span><span class="dv">12</span> <span class="sc">+</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">14</span>))</span>
+<span id="cb12-11"><a href="#cb12-11"></a>upper_ci <span class="ot">&lt;-</span> ( est1 <span class="sc">-</span> est2 ) <span class="sc">+</span> q1<span class="sc">*</span><span class="fu">sqrt</span>(MSW <span class="sc">*</span> (<span class="dv">1</span><span class="sc">/</span><span class="dv">12</span> <span class="sc">+</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">14</span>))</span>
+<span id="cb12-12"><a href="#cb12-12"></a><span class="fu">cat</span>(<span class="st">"The 95% CI for the diff. between Linseed and Soybean is ("</span>,</span>
+<span id="cb12-13"><a href="#cb12-13"></a>    <span class="fu">format</span>(lower_ci, <span class="at">digits =</span> <span class="dv">3</span>), <span class="st">","</span>, </span>
+<span id="cb12-14"><a href="#cb12-14"></a>    <span class="fu">format</span>(upper_ci, <span class="at">digits =</span> <span class="dv">3</span>), <span class="st">")."</span>, <span class="at">sep=</span><span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>The 95% CI for the diff. between Enrofloxacin and Control is (-0.0373,0.251).</code></pre>
+<pre><code>The 95% CI for the diff. between Linseed and Soybean is (-70.8,15.4).</code></pre>
 </div>
 </div>
 </div>
 <div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1"></a><span class="co"># Python</span></span>
-<span id="cb14-2"><a href="#cb14-2"></a>est1  <span class="op">=</span> heifer_lm.params.iloc[<span class="dv">2</span>] <span class="op">-</span> heifer_lm.params.iloc[<span class="dv">1</span>]</span>
-<span id="cb14-3"><a href="#cb14-3"></a>MSW <span class="op">=</span> heifer_lm.mse_resid</span>
-<span id="cb14-4"><a href="#cb14-4"></a>df <span class="op">=</span> heifer_lm.df_resid</span>
+<span id="cb14-2"><a href="#cb14-2"></a>est1  <span class="op">=</span> chickwts_lm.params.iloc[<span class="dv">2</span>] <span class="op">-</span> chickwts_lm.params.iloc[<span class="dv">4</span>]</span>
+<span id="cb14-3"><a href="#cb14-3"></a>MSW <span class="op">=</span> chickwts_lm.mse_resid</span>
+<span id="cb14-4"><a href="#cb14-4"></a>df <span class="op">=</span> chickwts_lm.df_resid</span>
 <span id="cb14-5"><a href="#cb14-5"></a>q1 <span class="op">=</span> <span class="op">-</span>stats.t.ppf(<span class="fl">0.025</span>, df)</span>
 <span id="cb14-6"><a href="#cb14-6"></a></span>
-<span id="cb14-7"><a href="#cb14-7"></a>lower_ci <span class="op">=</span> est1 <span class="op">-</span> q1<span class="op">*</span>np.sqrt(MSW <span class="op">*</span> (<span class="dv">1</span><span class="op">/</span><span class="dv">6</span> <span class="op">+</span> <span class="dv">1</span><span class="op">/</span><span class="dv">6</span>))</span>
-<span id="cb14-8"><a href="#cb14-8"></a>upper_ci <span class="op">=</span> est1 <span class="op">+</span> q1<span class="op">*</span>np.sqrt(MSW <span class="op">*</span> (<span class="dv">1</span><span class="op">/</span><span class="dv">6</span> <span class="op">+</span> <span class="dv">1</span><span class="op">/</span><span class="dv">6</span>))</span>
-<span id="cb14-9"><a href="#cb14-9"></a><span class="bu">print</span>(<span class="ss">f"""The 95% CI for the diff. between Enrofloxacin and control is</span></span>
+<span id="cb14-7"><a href="#cb14-7"></a>lower_ci <span class="op">=</span> est1 <span class="op">-</span> q1<span class="op">*</span>np.sqrt(MSW <span class="op">*</span> (<span class="dv">1</span><span class="op">/</span><span class="dv">12</span> <span class="op">+</span> <span class="dv">1</span><span class="op">/</span><span class="dv">14</span>))</span>
+<span id="cb14-8"><a href="#cb14-8"></a>upper_ci <span class="op">=</span> est1 <span class="op">+</span> q1<span class="op">*</span>np.sqrt(MSW <span class="op">*</span> (<span class="dv">1</span><span class="op">/</span><span class="dv">12</span> <span class="op">+</span> <span class="dv">1</span><span class="op">/</span><span class="dv">14</span>))</span>
+<span id="cb14-9"><a href="#cb14-9"></a><span class="bu">print</span>(<span class="ss">f"""The 95% CI for the diff. between Linseed and Soybean is</span></span>
 <span id="cb14-10"><a href="#cb14-10"></a><span class="ss">(</span><span class="sc">{</span>lower_ci<span class="sc">:.3f}</span><span class="ss">, </span><span class="sc">{</span>upper_ci<span class="sc">:.3f}</span><span class="ss">)."""</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>The 95% CI for the diff. between Enrofloxacin and control is
-(-0.037, 0.251).</code></pre>
+<pre><code>The 95% CI for the diff. between Linseed and Soybean is
+(-70.773, 15.416).</code></pre>
 </div>
 </div>
 </div>
 <div id="tabset-4-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-3-tab">
 <p>In order to get SAS to generate the estimate, modify the default ANOVA code to include <code>clparm</code> in the <code>model</code> statement, and include the <code>estimate</code> statement.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1"></a>proc glm data<span class="ot">=</span>ST2137.HEIFERS;</span>
-<span id="cb16-2"><a href="#cb16-2"></a>    class type;</span>
-<span id="cb16-3"><a href="#cb16-3"></a>    model org<span class="ot">=</span>type <span class="sc">/</span> clparm;</span>
-<span id="cb16-4"><a href="#cb16-4"></a>    means type <span class="sc">/</span> hovtest<span class="ot">=</span>levene welch plots<span class="ot">=</span>none;</span>
-<span id="cb16-5"><a href="#cb16-5"></a>    lsmeans type <span class="sc">/</span> adjust<span class="ot">=</span>tukey pdiff alpha<span class="ot">=</span>.<span class="dv">05</span>;</span>
-<span id="cb16-6"><a href="#cb16-6"></a>    estimate <span class="st">'enro_vs_control'</span> type <span class="dv">0</span> <span class="sc">-</span><span class="dv">1</span> <span class="dv">1</span> <span class="dv">0</span> <span class="dv">0</span> <span class="dv">0</span>;</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1"></a>proc glm data<span class="ot">=</span>ST2137.CHICKWTS;</span>
+<span id="cb16-2"><a href="#cb16-2"></a>    class feed;</span>
+<span id="cb16-3"><a href="#cb16-3"></a>    model weight<span class="ot">=</span>feed <span class="sc">/</span> clparm;</span>
+<span id="cb16-4"><a href="#cb16-4"></a>    means feed <span class="sc">/</span> hovtest<span class="ot">=</span>levene welch plots<span class="ot">=</span>none;</span>
+<span id="cb16-5"><a href="#cb16-5"></a>    lsmeans feed <span class="sc">/</span> adjust<span class="ot">=</span>tukey pdiff alpha<span class="ot">=</span>.<span class="dv">05</span>;</span>
+<span id="cb16-6"><a href="#cb16-6"></a>    estimate <span class="st">'linseed_vs_soybean'</span> feed <span class="dv">0</span> <span class="dv">0</span> <span class="dv">1</span> <span class="dv">0</span> <span class="sc">-</span><span class="dv">1</span> <span class="dv">0</span>;</span>
 <span id="cb16-7"><a href="#cb16-7"></a>    output out<span class="ot">=</span>work.Oneway_stats r<span class="ot">=</span>residual;</span>
 <span id="cb16-8"><a href="#cb16-8"></a>    run;</span>
 <span id="cb16-9"><a href="#cb16-9"></a>quit;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figs/sas_anova_heifer_pairwise.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+<p><img src="figs/sas_anova_chickwts_pairwise.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>SAS: Linseed vs.&nbsp;soybean comparison for chickwts data</figcaption>
 </figure>
 </div>
 </div>
@@ -786,42 +772,40 @@ t_{n-k, \alpha/2}  \times
 \sqrt{MS_W \sum_{i=1}^k \frac{c_i^2}{n_i} }
 \]</span></li>
 </ol>
-<div id="exm-antibiotics-4" class="theorem example" style="background-color: #D5D1D1; padding: 20px">
+<div id="exm-chickwts-4" class="theorem example" style="background-color: #D5D1D1; padding: 20px">
 <p><span class="theorem-title"><strong>Example 8.4 (Comparing collection of groups)</strong></span> </p>
-<p>Let sub-group (A) consist of Ivermectin and Fenbendazole. Here is how we can compute a confidence interval for the difference between this sub-group, and Enrofloxacin.</p>
+<p>Let sub-group (A) consist of <code>casein</code> and <code>meatmeal</code> - the animal-based feeds. Here is how we can compute a confidence interval for the difference between this sub-group, and the sub-group consisting of the remaining feeds (all plant-based).</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href="">R code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href="">Python code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-3" role="tab" aria-controls="tabset-5-3" aria-selected="false" href="">SAS code</a></li></ul>
 <div class="tab-content">
 <div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1"></a>c1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>)</span>
-<span id="cb17-2"><a href="#cb17-2"></a>n_vals <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">6</span>)</span>
-<span id="cb17-3"><a href="#cb17-3"></a>L <span class="ot">&lt;-</span> <span class="fu">sum</span>(c1<span class="sc">*</span>est_coef[<span class="dv">3</span><span class="sc">:</span><span class="dv">5</span>])</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1"></a>c1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="sc">-</span><span class="fl">0.25</span>, <span class="sc">-</span><span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="sc">-</span><span class="fl">0.25</span>, <span class="sc">-</span><span class="fl">0.25</span>)</span>
+<span id="cb17-2"><a href="#cb17-2"></a>n_vals <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">11</span>, <span class="dv">14</span>, <span class="dv">12</span>)</span>
+<span id="cb17-3"><a href="#cb17-3"></a>L <span class="ot">&lt;-</span> <span class="fu">sum</span>(c1<span class="sc">*</span><span class="fu">c</span>(<span class="dv">0</span>, est_coef[<span class="sc">-</span><span class="dv">1</span>]))</span>
 <span id="cb17-4"><a href="#cb17-4"></a></span>
-<span id="cb17-5"><a href="#cb17-5"></a><span class="co">#MSW &lt;- summary_out[[1]]$`Mean Sq`[2]</span></span>
-<span id="cb17-6"><a href="#cb17-6"></a><span class="co">#df &lt;- summary_out[[1]]$Df[2]</span></span>
-<span id="cb17-7"><a href="#cb17-7"></a>se1 <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(MSW <span class="sc">*</span> <span class="fu">sum</span>( c1<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> n_vals ) )</span>
+<span id="cb17-5"><a href="#cb17-5"></a>se1 <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(MSW <span class="sc">*</span> <span class="fu">sum</span>( c1<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> n_vals ) )</span>
+<span id="cb17-6"><a href="#cb17-6"></a></span>
+<span id="cb17-7"><a href="#cb17-7"></a>q1 <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.025</span>, df, <span class="dv">0</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb17-8"><a href="#cb17-8"></a></span>
-<span id="cb17-9"><a href="#cb17-9"></a>q1 <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.025</span>, df, <span class="dv">0</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb17-10"><a href="#cb17-10"></a></span>
-<span id="cb17-11"><a href="#cb17-11"></a>lower_ci <span class="ot">&lt;-</span> L <span class="sc">-</span> q1<span class="sc">*</span>se1</span>
-<span id="cb17-12"><a href="#cb17-12"></a>upper_ci <span class="ot">&lt;-</span> L <span class="sc">+</span> q1<span class="sc">*</span>se1</span>
-<span id="cb17-13"><a href="#cb17-13"></a><span class="fu">cat</span>(<span class="st">"The 95% CI for the diff. between the two groups is ("</span>,</span>
-<span id="cb17-14"><a href="#cb17-14"></a>    <span class="fu">format</span>(lower_ci, <span class="at">digits =</span> <span class="dv">2</span>), <span class="st">","</span>, </span>
-<span id="cb17-15"><a href="#cb17-15"></a>    <span class="fu">format</span>(upper_ci, <span class="at">digits =</span> <span class="dv">2</span>), <span class="st">")."</span>, <span class="at">sep=</span><span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-9"><a href="#cb17-9"></a>lower_ci <span class="ot">&lt;-</span> L <span class="sc">-</span> q1<span class="sc">*</span>se1</span>
+<span id="cb17-10"><a href="#cb17-10"></a>upper_ci <span class="ot">&lt;-</span> L <span class="sc">+</span> q1<span class="sc">*</span>se1</span>
+<span id="cb17-11"><a href="#cb17-11"></a><span class="fu">cat</span>(<span class="st">"The 95% CI for the diff. between the two groups is ("</span>,</span>
+<span id="cb17-12"><a href="#cb17-12"></a>    <span class="fu">format</span>(lower_ci, <span class="at">digits =</span> <span class="dv">2</span>), <span class="st">","</span>, </span>
+<span id="cb17-13"><a href="#cb17-13"></a>    <span class="fu">format</span>(upper_ci, <span class="at">digits =</span> <span class="dv">2</span>), <span class="st">")."</span>, <span class="at">sep=</span><span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>The 95% CI for the diff. between the two groups is (0.083,0.33).</code></pre>
+<pre><code>The 95% CI for the diff. between the two groups is (34,90).</code></pre>
 </div>
 </div>
 </div>
 <div id="tabset-5-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-2-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1"></a>c1 <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>])</span>
-<span id="cb19-2"><a href="#cb19-2"></a>n_vals <span class="op">=</span> np.array([<span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">6</span>,])</span>
-<span id="cb19-3"><a href="#cb19-3"></a>L <span class="op">=</span> np.<span class="bu">sum</span>(c1 <span class="op">*</span> heifer_lm.params.iloc[<span class="dv">2</span>:<span class="dv">5</span>])</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1"></a>c1 <span class="op">=</span> np.array([<span class="fl">0.5</span>, <span class="op">-</span><span class="fl">0.25</span>, <span class="op">-</span><span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="op">-</span><span class="fl">0.25</span>, <span class="op">-</span><span class="fl">0.25</span>])</span>
+<span id="cb19-2"><a href="#cb19-2"></a>n_vals <span class="op">=</span> np.array([<span class="dv">12</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">11</span>, <span class="dv">14</span>, <span class="dv">12</span>])</span>
+<span id="cb19-3"><a href="#cb19-3"></a>L <span class="op">=</span> np.<span class="bu">sum</span>(c1 <span class="op">*</span> np.concatenate(([<span class="dv">0</span>], chickwts_lm.params[<span class="dv">1</span>:].to_numpy())))</span>
 <span id="cb19-4"><a href="#cb19-4"></a></span>
-<span id="cb19-5"><a href="#cb19-5"></a>MSW <span class="op">=</span> heifer_lm.mse_resid</span>
-<span id="cb19-6"><a href="#cb19-6"></a>df <span class="op">=</span> heifer_lm.df_resid</span>
+<span id="cb19-5"><a href="#cb19-5"></a>MSW <span class="op">=</span> chickwts_lm.mse_resid</span>
+<span id="cb19-6"><a href="#cb19-6"></a>df <span class="op">=</span> chickwts_lm.df_resid</span>
 <span id="cb19-7"><a href="#cb19-7"></a>q1 <span class="op">=</span> <span class="op">-</span>stats.t.ppf(<span class="fl">0.025</span>, df)</span>
 <span id="cb19-8"><a href="#cb19-8"></a>se1 <span class="op">=</span> np.sqrt(MSW<span class="op">*</span>np.<span class="bu">sum</span>(c1<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> n_vals))</span>
 <span id="cb19-9"><a href="#cb19-9"></a></span>
@@ -831,26 +815,26 @@ t_{n-k, \alpha/2}  \times
 <span id="cb19-13"><a href="#cb19-13"></a><span class="ss">(</span><span class="sc">{</span>lower_ci<span class="sc">:.3f}</span><span class="ss">, </span><span class="sc">{</span>upper_ci<span class="sc">:.3f}</span><span class="ss">)."""</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>The 95% CI for the diff. between the two groups is 
-(0.083, 0.332).</code></pre>
+(33.810, 89.534).</code></pre>
 </div>
 </div>
 </div>
 <div id="tabset-5-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-3-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1"></a>proc glm data<span class="ot">=</span>ST2137.HEIFERS;</span>
-<span id="cb21-2"><a href="#cb21-2"></a>    class type;</span>
-<span id="cb21-3"><a href="#cb21-3"></a>    model org<span class="ot">=</span>type <span class="sc">/</span> clparm;</span>
-<span id="cb21-4"><a href="#cb21-4"></a>    means type <span class="sc">/</span> hovtest<span class="ot">=</span>levene welch plots<span class="ot">=</span>none;</span>
-<span id="cb21-5"><a href="#cb21-5"></a>    lsmeans type <span class="sc">/</span> adjust<span class="ot">=</span>tukey pdiff alpha<span class="ot">=</span>.<span class="dv">05</span>;</span>
-<span id="cb21-6"><a href="#cb21-6"></a>    estimate <span class="st">'group_A_vs_enro'</span> type <span class="dv">0</span> <span class="dv">0</span> <span class="sc">-</span><span class="dv">1</span> <span class="fl">0.5</span> <span class="fl">0.5</span> <span class="dv">0</span>;</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1"></a>proc glm data<span class="ot">=</span>ST2137.CHICKWTS;</span>
+<span id="cb21-2"><a href="#cb21-2"></a>    class feed;</span>
+<span id="cb21-3"><a href="#cb21-3"></a>    model weight<span class="ot">=</span>feed <span class="sc">/</span> clparm;</span>
+<span id="cb21-4"><a href="#cb21-4"></a>    means feed <span class="sc">/</span> hovtest<span class="ot">=</span>levene welch plots<span class="ot">=</span>none;</span>
+<span id="cb21-5"><a href="#cb21-5"></a>    lsmeans feed <span class="sc">/</span> adjust<span class="ot">=</span>tukey pdiff alpha<span class="ot">=</span>.<span class="dv">05</span>;</span>
+<span id="cb21-6"><a href="#cb21-6"></a>    estimate <span class="st">'groupA_vs_groupB'</span> feed <span class="fl">0.5</span> <span class="sc">-</span><span class="fl">0.25</span> <span class="sc">-</span><span class="fl">0.25</span> <span class="fl">0.5</span> <span class="sc">-</span><span class="fl">0.25</span> <span class="sc">-</span><span class="fl">0.25</span>;</span>
 <span id="cb21-7"><a href="#cb21-7"></a>    output out<span class="ot">=</span>work.Oneway_stats r<span class="ot">=</span>residual;</span>
 <span id="cb21-8"><a href="#cb21-8"></a>    run;</span>
 <span id="cb21-9"><a href="#cb21-9"></a>quit;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figs/sas_anova_heifer_contrast2.png" class="img-fluid figure-img" style="width:70.0%"></p>
-<figcaption>SAS: Contrast estimation for heifers data</figcaption>
+<p><img src="figs/sas_anova_chickwts_contrast2.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>SAS: Contrast estimation for chickwts data</figcaption>
 </figure>
 </div>
 </div>
@@ -873,31 +857,31 @@ t_{n-k, \alpha/2}  \times
 <div class="tab-content">
 <div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1"></a><span class="fu">TukeyHSD</span>(<span class="fu">aov</span>(heifers_lm), <span class="at">ordered =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1"></a><span class="fu">TukeyHSD</span>(<span class="fu">aov</span>(chickwts_lm), <span class="at">ordered =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Tukey multiple comparisons of means
     95% family-wise confidence level
     factor levels have been ordered
 
-Fit: aov(formula = heifers_lm)
+Fit: aov(formula = chickwts_lm)
 
-$type
-                        diff         lwr       upr     p adj
-Enroflox-Control  0.10666667 -0.10812638 0.3214597 0.6563131
-Fenbenda-Control  0.23000000  0.01520695 0.4447930 0.0304908
-Spiramyc-Control  0.25166667  0.01152074 0.4918126 0.0358454
-Alfacyp-Control   0.29166667  0.07687362 0.5064597 0.0034604
-Ivermect-Control  0.39833333  0.18354028 0.6131264 0.0000612
-Fenbenda-Enroflox 0.12333333 -0.09145972 0.3381264 0.5093714
-Spiramyc-Enroflox 0.14500000 -0.09514593 0.3851459 0.4549043
-Alfacyp-Enroflox  0.18500000 -0.02979305 0.3997930 0.1225956
-Ivermect-Enroflox 0.29166667  0.07687362 0.5064597 0.0034604
-Spiramyc-Fenbenda 0.02166667 -0.21847926 0.2618126 0.9997587
-Alfacyp-Fenbenda  0.06166667 -0.15312638 0.2764597 0.9488454
-Ivermect-Fenbenda 0.16833333 -0.04645972 0.3831264 0.1923280
-Alfacyp-Spiramyc  0.04000000 -0.20014593 0.2801459 0.9953987
-Ivermect-Spiramyc 0.14666667 -0.09347926 0.3868126 0.4424433
-Ivermect-Alfacyp  0.10666667 -0.10812638 0.3214597 0.6563131</code></pre>
+$feed
+                          diff        lwr       upr     p adj
+linseed-horsebean    58.550000 -10.413543 127.51354 0.1413329
+soybean-horsebean    86.228571  19.541684 152.91546 0.0042167
+meatmeal-horsebean  116.709091  46.335105 187.08308 0.0001062
+casein-horsebean    163.383333  94.419790 232.34688 0.0000000
+sunflower-horsebean 168.716667  99.753124 237.68021 0.0000000
+soybean-linseed      27.678571 -35.683721  91.04086 0.7932853
+meatmeal-linseed     58.159091  -9.072873 125.39106 0.1276965
+casein-linseed      104.833333  39.079175 170.58749 0.0002100
+sunflower-linseed   110.166667  44.412509 175.92082 0.0000884
+meatmeal-soybean     30.480519 -34.414070  95.37511 0.7391356
+casein-soybean       77.154762  13.792470 140.51705 0.0083653
+sunflower-soybean    82.488095  19.125803 145.85039 0.0038845
+casein-meatmeal      46.674242 -20.557722 113.90621 0.3324584
+sunflower-meatmeal   52.007576 -15.224388 119.23954 0.2206962
+sunflower-casein      5.333333 -60.420825  71.08749 0.9998902</code></pre>
 </div>
 </div>
 </div>
@@ -905,38 +889,38 @@ Ivermect-Alfacyp  0.10666667 -0.10812638 0.3214597 0.6563131</code></pre>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1"></a><span class="im">import</span> statsmodels.stats.multicomp <span class="im">as</span> mc</span>
 <span id="cb24-2"><a href="#cb24-2"></a></span>
-<span id="cb24-3"><a href="#cb24-3"></a>cp <span class="op">=</span> mc.MultiComparison(heifers.org, heifers.<span class="bu">type</span>)</span>
+<span id="cb24-3"><a href="#cb24-3"></a>cp <span class="op">=</span> mc.MultiComparison(chickwts.weight, chickwts.feed)</span>
 <span id="cb24-4"><a href="#cb24-4"></a>tk <span class="op">=</span> cp.tukeyhsd()</span>
 <span id="cb24-5"><a href="#cb24-5"></a><span class="bu">print</span>(tk)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  Multiple Comparison of Means - Tukey HSD, FWER=0.05   
-========================================================
- group1   group2  meandiff p-adj   lower   upper  reject
---------------------------------------------------------
- Alfacyp  Control  -0.2917 0.0035 -0.5065 -0.0769   True
- Alfacyp Enroflox   -0.185 0.1226 -0.3998  0.0298  False
- Alfacyp Fenbenda  -0.0617 0.9488 -0.2765  0.1531  False
- Alfacyp Ivermect   0.1067 0.6563 -0.1081  0.3215  False
- Alfacyp Spiramyc    -0.04 0.9954 -0.2801  0.2001  False
- Control Enroflox   0.1067 0.6563 -0.1081  0.3215  False
- Control Fenbenda     0.23 0.0305  0.0152  0.4448   True
- Control Ivermect   0.3983 0.0001  0.1835  0.6131   True
- Control Spiramyc   0.2517 0.0358  0.0115  0.4918   True
-Enroflox Fenbenda   0.1233 0.5094 -0.0915  0.3381  False
-Enroflox Ivermect   0.2917 0.0035  0.0769  0.5065   True
-Enroflox Spiramyc    0.145 0.4549 -0.0951  0.3851  False
-Fenbenda Ivermect   0.1683 0.1923 -0.0465  0.3831  False
-Fenbenda Spiramyc   0.0217 0.9998 -0.2185  0.2618  False
-Ivermect Spiramyc  -0.1467 0.4424 -0.3868  0.0935  False
---------------------------------------------------------</code></pre>
+<pre><code>     Multiple Comparison of Means - Tukey HSD, FWER=0.05      
+==============================================================
+  group1    group2   meandiff p-adj    lower    upper   reject
+--------------------------------------------------------------
+   casein horsebean -163.3833    0.0 -232.3469 -94.4198   True
+   casein   linseed -104.8333 0.0002 -170.5875 -39.0792   True
+   casein  meatmeal  -46.6742 0.3325 -113.9062  20.5577  False
+   casein   soybean  -77.1548 0.0084 -140.5171 -13.7925   True
+   casein sunflower    5.3333 0.9999  -60.4208  71.0875  False
+horsebean   linseed     58.55 0.1413  -10.4135 127.5135  False
+horsebean  meatmeal  116.7091 0.0001   46.3351 187.0831   True
+horsebean   soybean   86.2286 0.0042   19.5417 152.9155   True
+horsebean sunflower  168.7167    0.0   99.7531 237.6802   True
+  linseed  meatmeal   58.1591 0.1277   -9.0729 125.3911  False
+  linseed   soybean   27.6786 0.7933  -35.6837  91.0409  False
+  linseed sunflower  110.1667 0.0001   44.4125 175.9208   True
+ meatmeal   soybean  -30.4805 0.7391  -95.3751  34.4141  False
+ meatmeal sunflower   52.0076 0.2207  -15.2244 119.2395  False
+  soybean sunflower   82.4881 0.0039   19.1258 145.8504   True
+--------------------------------------------------------------</code></pre>
 </div>
 </div>
 </div>
 <div id="tabset-6-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-3-tab">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figs/sas_anova_heifer_hsd.png" class="img-fluid figure-img" style="width:70.0%"></p>
-<figcaption>SAS: Multiple comparisons in heifers data</figcaption>
+<p><img src="figs/sas_anova_chickwts_hsd.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>SAS: Multiple comparisons in chickwts data</figcaption>
 </figure>
 </div>
 </div>
@@ -975,7 +959,7 @@ Important
 <p>This test should only be used if <span class="math inline">\(n_i \ge 5\)</span> for all groups.</p>
 </div>
 </div>
-<div id="exm-antibiotics-4" class="theorem example" style="background-color: #D5D1D1; padding: 20px">
+<div id="exm-chickwts-5" class="theorem example" style="background-color: #D5D1D1; padding: 20px">
 <p><span class="theorem-title"><strong>Example 8.5 (Kruskal-Wallis Test)</strong></span> </p>
 <p>Here is the code and output from running the Kruskal-Wallis test in the three software.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
@@ -983,33 +967,33 @@ Important
 <div class="tab-content">
 <div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1"></a><span class="fu">kruskal.test</span>(heifers<span class="sc">$</span>org, heifers<span class="sc">$</span>type)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1"></a><span class="fu">kruskal.test</span>(chickwts<span class="sc">$</span>weight, chickwts<span class="sc">$</span>feed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Kruskal-Wallis rank sum test
 
-data:  heifers$org and heifers$type
-Kruskal-Wallis chi-squared = 19.645, df = 5, p-value = 0.001457</code></pre>
+data:  chickwts$weight and chickwts$feed
+Kruskal-Wallis chi-squared = 37.343, df = 5, p-value = 5.113e-07</code></pre>
 </div>
 </div>
 </div>
 <div id="tabset-7-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-2-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1"></a>out <span class="op">=</span> [x[<span class="dv">1</span>] <span class="cf">for</span> x <span class="kw">in</span> heifers.org.groupby(heifers.<span class="bu">type</span>)]</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1"></a>out <span class="op">=</span> [x[<span class="dv">1</span>] <span class="cf">for</span> x <span class="kw">in</span> chickwts.weight.groupby(chickwts.feed)]</span>
 <span id="cb28-2"><a href="#cb28-2"></a>kw_out <span class="op">=</span> stats.kruskal(<span class="op">*</span>out)</span>
 <span id="cb28-3"><a href="#cb28-3"></a><span class="bu">print</span>(<span class="ss">f"""The test statistic is </span><span class="sc">{</span>kw_out<span class="sc">.</span>statistic<span class="sc">:.3f}</span><span class="ss">,</span></span>
 <span id="cb28-4"><a href="#cb28-4"></a><span class="ss">the p-value is </span><span class="sc">{</span>kw_out<span class="sc">.</span>pvalue<span class="sc">:.3f}</span><span class="ss">."""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>The test statistic is 19.645,
-the p-value is 0.001.</code></pre>
+<pre><code>The test statistic is 37.343,
+the p-value is 0.000.</code></pre>
 </div>
 </div>
 </div>
 <div id="tabset-7-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-3-tab">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figs/sas_kruskal_wallis_a.png" class="img-fluid figure-img" style="width:70.0%"></p>
-<figcaption>SAS: Kruskal-Wallis output, heifers data</figcaption>
+<p><img src="figs/sas_chickwts_kruskal_wallis.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>SAS: Kruskal-Wallis output, chickwts data</figcaption>
 </figure>
 </div>
 </div>
@@ -1020,7 +1004,7 @@ the p-value is 0.001.</code></pre>
 </section>
 <section id="summary" class="level2" data-number="8.7">
 <h2 data-number="8.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">8.7</span> Summary</h2>
-<p>The purpose of this topic was to introduce you to the one-way ANOVA model. While there are restrictive distributional assumptions that it entails, I once again urge you to focus on the information the method conveys. It attempts to compare the within-group variance to the between-group variance. Try to avoid viewing statistical procedures as flowcharts. If an assumption does not hold, or a p-value is borderline significant, or try to identify which points lead to the result being significant (or not).</p>
+<p>The purpose of this topic was to introduce you to the one-way ANOVA model. While there are restrictive distributional assumptions that it entails, I once again urge you to focus on the information the method conveys. It attempts to compare the within-group variance to the between-group variance. Try to avoid viewing statistical procedures as flowcharts. If an assumption does not hold, or a p-value is borderline significant, try to identify which points lead to the result being significant (or not).</p>
 <p>Our job as analysts does not end after reporting the p-value from the <span class="math inline">\(F\)</span>-test. We should try to dig deeper to uncover which groups are the ones that are different from the rest.</p>
 <p>Finally, take note that we should specify the contrasts we wish to test/estimate upfront, even before collecting the data. Only the Tukey comparison method (HSD) is valid if we perform multiple comparisons after inspecting the data.</p>
 <p>Most of the theoretical portions in this topic were taken from the textbook <span class="citation" data-cites="rosner2015fundamentals">Rosner (<a href="references.html#ref-rosner2015fundamentals" role="doc-biblioref">2015</a>)</span>.</p>
@@ -1042,30 +1026,21 @@ the p-value is 0.001.</code></pre>
 <ol type="1">
 <li>Compare the formula for confidence intervals in <a href="#sec-spec-grps" class="quarto-xref"><span>Section 8.3</span></a> with the formula in <a href="07-2_sample_tests.html#sec-t-test-formulas" class="quarto-xref"><span>Section 7.4.1.1</span></a>. How are they different?</li>
 <li>Consider the formula for test statistic in the F-test. Can you conceive of a robust version of it?</li>
-<li>Assess if the average of (Alfacyp, Enroflox, Spiramycin) is significantly different from (Ivermectin, Fenbendazole) at 5% significance level.</li>
+<li>Assess if the average of (<code>sunflower</code>, <code>soybean</code>) is significantly different from the average of (<code>linseed</code>, <code>horsebean</code>) at 5% significance level.</li>
 <li>Apply the Bonferroni correction to the following two comparisons:
 <ol type="1">
-<li>Alfacyp vs.&nbsp;Ivermectin</li>
-<li>Enrofloxacin vs.&nbsp;Fenbendazonle</li>
+<li><code>casein</code> vs.&nbsp;<code>meatmeal</code></li>
+<li><code>sunflower</code> vs.&nbsp;<code>linseed</code></li>
 </ol></li>
 <li>Apply the ANOVA F-test to the <code>G3</code> scores, by <code>Medu</code>, for the student performance dataset.</li>
 </ol>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
-<div id="ref-ekstrom2015statistical" class="csl-entry" role="listitem">
-Ekstrøm, Claus Thorn, and Helle Sørensen. 2015. <em>Statistical Data Analysis for the Life Sciences</em>. CRC Press, London.
-</div>
 <div id="ref-rosner2015fundamentals" class="csl-entry" role="listitem">
 Rosner, Bernard. 2015. <em>Fundamentals of Biostatistics</em>. Cengage learning.
 </div>
 </div>
-</section>
-<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
-<hr>
-<ol>
-<li id="fn1"><p>A heifer is a young, female cow that has not had her first calf yet.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
 </section>
 
 </main> <!-- /main -->
