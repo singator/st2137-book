@@ -166,3 +166,5 @@ cython_debug/
 
 **/*.quarto_ipynb
 /env/
+.positai
+/_freeze/
