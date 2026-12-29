@@ -675,8 +675,8 @@ Estimated models:
 $$
 Y = 
 \begin{cases}
-1362 + 1.16 X_1, & \text{for non-working days} \\
-2168 + 2.97 X_1, & \text{for working days}
+1363 + 1.16 X_1, & \text{for non-working days} \\
+2169 + 2.98 X_1, & \text{for working days}
 \end{cases}
 $$
 
